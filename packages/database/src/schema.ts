@@ -257,7 +257,9 @@ export const premierRegard = pgTable("premier_regard", {
   emailBody: text("email_body"),
   emailSent: boolean("email_sent").notNull().default(false),
   // Suivi commercial (CRM)
-  status: text("status").notNull().default("nouveau"), // nouveau|contacte|rdv|converti|clos
+  status: text("status").notNull().default("nouveau"), // nouveau|contacte|rdv|converti|perdu
+  // Notes de suivi internes (jamais montrées au lead)
+  notes: text("notes"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

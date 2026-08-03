@@ -68,6 +68,12 @@ export default function AppLayout({
             Clients
           </Link>
           <Link
+            href="/premier-regard"
+            className="px-3 py-2 text-[13px] text-mut transition-colors hover:text-accent"
+          >
+            Premier Regard
+          </Link>
+          <Link
             href="/missions"
             className="px-3 py-2 text-[13px] text-mut transition-colors hover:text-accent"
           >

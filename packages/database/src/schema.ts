@@ -119,6 +119,36 @@ export type Mission = typeof mission.$inferSelect;
 export type NewMission = typeof mission.$inferInsert;
 
 /**
+ * SessionNote — journal de suivi INTERNE d'un client (back-office uniquement).
+ * Chaque entrée = un rendez-vous / une séance, avec sa date, son résumé et les
+ * prochaines étapes. Permet de retrouver « le résumé de la séance d'avant ».
+ * Jamais exposé dans l'espace client. Table strictement additive : sa création
+ * ne modifie aucune donnée existante.
+ */
+export const sessionNote = pgTable("session_note", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  clientId: uuid("client_id")
+    .notNull()
+    .references(() => client.id, { onDelete: "cascade" }),
+  // date du rendez-vous / de la séance (passé ou à venir)
+  sessionDate: timestamp("session_date", { withTimezone: true }).notNull(),
+  // "seance" | "rdv" | "note"
+  kind: text("kind").notNull().default("seance"),
+  title: text("title"),
+  summary: text("summary"), // résumé de la séance
+  nextSteps: text("next_steps"), // prochaines étapes
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
+export type SessionNote = typeof sessionNote.$inferSelect;
+export type NewSessionNote = typeof sessionNote.$inferInsert;
+
+/**
  * Message — conversation simple entre le client et le cabinet.
  * Le client écrit depuis l'espace client → Téféry est notifiée par email
  * (Brevo) → elle répond depuis le back-office → le client est notifié.

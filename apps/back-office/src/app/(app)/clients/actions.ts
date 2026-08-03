@@ -9,10 +9,12 @@ import {
   getDb,
   message,
   mission,
+  sessionNote,
   survey,
   testimonial,
 } from "@duleme/database";
 import { ensureClientTree, isGoogleConfigured, sendEmail } from "@duleme/connectors";
+import { typeForStatus } from "./stages";
 
 function s(fd: FormData, k: string): string {
   return String(fd.get(k) ?? "").trim();
@@ -40,6 +42,7 @@ async function provisionDrive(clientId: string, name: string) {
 export async function createClient(formData: FormData) {
   const name = s(formData, "name");
   if (!name) return;
+  const status = s(formData, "status") || "contact";
   const [created] = await getDb()
     .insert(client)
     .values({
@@ -47,7 +50,8 @@ export async function createClient(formData: FormData) {
       company: s(formData, "company") || null,
       email: s(formData, "email") || null,
       phone: s(formData, "phone") || null,
-      type: s(formData, "type") || "prospect",
+      status,
+      type: typeForStatus(status),
     })
     .returning({ id: client.id });
   if (created) await provisionDrive(created.id, name);
@@ -92,8 +96,8 @@ export async function updateClient(formData: FormData) {
       company: s(formData, "company") || null,
       email: s(formData, "email") || null,
       phone: s(formData, "phone") || null,
-      type: s(formData, "type") || "prospect",
-      status: s(formData, "status") || "nouveau",
+      status: s(formData, "status") || "contact",
+      type: typeForStatus(s(formData, "status") || "contact"),
       driveFolderUrl: s(formData, "driveFolderUrl") || null,
       notes: s(formData, "notes") || null,
       updatedAt: new Date(),
@@ -200,13 +204,46 @@ export async function createMission(formData: FormData) {
   const clientId = s(formData, "clientId");
   const title = s(formData, "title");
   if (!clientId || !title) return;
-  // Un client qui a une mission n'est plus un simple prospect.
+  // Un client qui a une mission n'est plus un simple prospect : il entre dans le parcours.
   await getDb()
     .update(client)
-    .set({ type: "client", status: "actif", updatedAt: new Date() })
+    .set({ type: "client", status: "en_cours", updatedAt: new Date() })
     .where(eq(client.id, clientId));
   await getDb().insert(mission).values({ clientId, title });
   await ensureSurveys(clientId);
   revalidatePath(`/clients/${clientId}`);
   revalidatePath("/missions");
+}
+
+/** Ajoute une entrée au journal de suivi INTERNE (séance / RDV / note). */
+export async function addSessionNote(formData: FormData) {
+  const clientId = s(formData, "clientId");
+  const dateStr = s(formData, "sessionDate");
+  if (!clientId || !dateStr) return;
+  const title = s(formData, "title");
+  const summary = s(formData, "summary");
+  const nextSteps = s(formData, "nextSteps");
+  const kind = s(formData, "kind") || "seance";
+  // Au moins un contenu, sinon on n'enregistre rien.
+  if (!title && !summary && !nextSteps) return;
+  const when = new Date(dateStr);
+  if (Number.isNaN(when.getTime())) return;
+  await getDb().insert(sessionNote).values({
+    clientId,
+    sessionDate: when,
+    kind,
+    title: title || null,
+    summary: summary || null,
+    nextSteps: nextSteps || null,
+  });
+  revalidatePath(`/clients/${clientId}`);
+}
+
+/** Supprime une entrée du journal de suivi. */
+export async function deleteSessionNote(formData: FormData) {
+  const id = s(formData, "id");
+  const clientId = s(formData, "clientId");
+  if (!id) return;
+  await getDb().delete(sessionNote).where(eq(sessionNote.id, id));
+  if (clientId) revalidatePath(`/clients/${clientId}`);
 }

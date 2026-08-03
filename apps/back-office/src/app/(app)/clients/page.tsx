@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { desc, getDb, isDbConfigured, client } from "@duleme/database";
 import { createClient } from "./actions";
+import { CLIENT_STAGES, resolveStage } from "./stages";
+import { ClientRow } from "./ClientRow";
 
 export const dynamic = "force-dynamic";
 
@@ -14,12 +15,6 @@ const saveBtn =
 const TYPE_LABEL: Record<string, string> = {
   prospect: "Prospect",
   client: "Client",
-};
-const STATUS_STYLE: Record<string, string> = {
-  nouveau: "bg-brass/15 text-brass",
-  actif: "bg-ok/15 text-ok",
-  en_pause: "bg-warn/15 text-warn",
-  clos: "bg-mut/15 text-mut",
 };
 
 export default async function ClientsPage() {
@@ -80,12 +75,20 @@ export default async function ClientsPage() {
             <input id="c-phone" name="phone" className={`mt-1 ${inputCls}`} />
           </div>
           <div>
-            <label className={labelCls} htmlFor="c-type">
-              Type
+            <label className={labelCls} htmlFor="c-stage">
+              Étape
             </label>
-            <select id="c-type" name="type" className={`mt-1 ${inputCls}`}>
-              <option value="prospect">Prospect</option>
-              <option value="client">Client</option>
+            <select
+              id="c-stage"
+              name="status"
+              defaultValue="contact"
+              className={`mt-1 ${inputCls}`}
+            >
+              {CLIENT_STAGES.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
             </select>
           </div>
           <div className="flex items-end">
@@ -116,35 +119,21 @@ export default async function ClientsPage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((c) => (
-                  <tr
-                    key={c.id}
-                    className="border-b border-line/70 text-[13.5px] last:border-0 hover:bg-paper2"
-                  >
-                    <td className="px-4 py-3 font-medium">
-                      <Link
-                        href={`/clients/${c.id}`}
-                        className="text-accent underline-offset-2 hover:underline"
-                      >
-                        {c.name}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3">{c.company || "—"}</td>
-                    <td className="px-4 py-3 text-mut">
-                      {TYPE_LABEL[c.type] ?? c.type}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                          STATUS_STYLE[c.status] ?? "bg-mut/15 text-mut"
-                        }`}
-                      >
-                        {c.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">{c.email || "—"}</td>
-                  </tr>
-                ))}
+                {rows.map((c) => {
+                  const stage = resolveStage(c.status);
+                  return (
+                    <ClientRow
+                      key={c.id}
+                      id={c.id}
+                      name={c.name}
+                      company={c.company || ""}
+                      typeLabel={TYPE_LABEL[stage.type] ?? stage.type}
+                      statusLabel={stage.label}
+                      statusBadge={stage.badge}
+                      email={c.email || ""}
+                    />
+                  );
+                })}
               </tbody>
             </table>
           </div>

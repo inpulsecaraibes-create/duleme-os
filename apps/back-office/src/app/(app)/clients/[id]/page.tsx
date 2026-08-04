@@ -13,6 +13,7 @@ import {
   survey,
 } from "@duleme/database";
 import { createClientToken } from "@duleme/auth";
+import { isFirefliesConfigured, listTranscripts } from "@duleme/connectors";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { CopyField } from "@/components/CopyField";
 import { CLIENT_STAGES, resolveStage } from "../stages";
@@ -21,6 +22,7 @@ import {
   createMission,
   deleteClient,
   deleteSessionNote,
+  importFireflies,
   publishSurveyAsTestimonial,
   replyToClient,
   updateClient,
@@ -90,6 +92,11 @@ export default async function ClientDetailPage({
     .from(sessionNote)
     .where(eq(sessionNote.clientId, c.id))
     .orderBy(desc(sessionNote.sessionDate));
+
+  // Comptes-rendus Fireflies récents (dégradable : vide si non configuré / erreur).
+  const transcripts = isFirefliesConfigured()
+    ? await listTranscripts(8).catch(() => [])
+    : [];
 
   const espaceBase = process.env.CLIENT_APP_URL || "http://localhost:3002";
   const espaceUrl = `${espaceBase}/espace/${createClientToken(c.id)}`;
@@ -285,6 +292,47 @@ export default async function ClientDetailPage({
           L&apos;historique des rendez-vous et séances, avec le résumé de chacun et
           les prochaines étapes. Jamais visible par le client.
         </p>
+
+        {/* Import Fireflies : on récupère le compte-rendu, pas l'audio */}
+        {transcripts.length > 0 ? (
+          <div className="mt-4 rounded-lg border border-line bg-paper2/40 p-4">
+            <p className="text-[13px] font-semibold">
+              Importer un compte-rendu Fireflies
+            </p>
+            <p className="mt-0.5 text-[12px] text-mut">
+              Vos derniers comptes-rendus. Un clic l&apos;ajoute au suivi ci-dessous.
+            </p>
+            <div className="mt-3 flex flex-col gap-2">
+              {transcripts.map((t) => (
+                <form
+                  key={t.id}
+                  action={importFireflies}
+                  className="flex items-center justify-between gap-3 rounded border border-line bg-card px-3 py-2"
+                >
+                  <input type="hidden" name="clientId" value={c.id} />
+                  <input type="hidden" name="transcriptId" value={t.id} />
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-medium">
+                      {t.title || "Compte-rendu"}
+                    </p>
+                    <p className="truncate text-[11.5px] text-mut">
+                      {t.date ? fmtMsg(new Date(t.date)) : ""}
+                      {t.summary?.short_summary
+                        ? ` · ${t.summary.short_summary.slice(0, 70)}…`
+                        : ""}
+                    </p>
+                  </div>
+                  <button
+                    type="submit"
+                    className="shrink-0 rounded-md border border-line px-3 py-1.5 text-[12px] font-medium text-accent transition-colors hover:border-bord"
+                  >
+                    Importer
+                  </button>
+                </form>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {/* Ajouter une entrée */}
         <form

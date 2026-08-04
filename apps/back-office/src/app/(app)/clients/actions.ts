@@ -13,7 +13,13 @@ import {
   survey,
   testimonial,
 } from "@duleme/database";
-import { ensureClientTree, isGoogleConfigured, sendEmail } from "@duleme/connectors";
+import {
+  ensureClientTree,
+  getTranscript,
+  isFirefliesConfigured,
+  isGoogleConfigured,
+  sendEmail,
+} from "@duleme/connectors";
 import { typeForStatus } from "./stages";
 
 function s(fd: FormData, k: string): string {
@@ -246,4 +252,28 @@ export async function deleteSessionNote(formData: FormData) {
   if (!id) return;
   await getDb().delete(sessionNote).where(eq(sessionNote.id, id));
   if (clientId) revalidatePath(`/clients/${clientId}`);
+}
+
+/**
+ * Importe un compte-rendu Fireflies directement dans le Suivi interne du client.
+ * On ne manipule aucun audio : on récupère le résumé déjà produit par Fireflies.
+ */
+export async function importFireflies(formData: FormData) {
+  const clientId = s(formData, "clientId");
+  const transcriptId = s(formData, "transcriptId");
+  if (!clientId || !transcriptId || !isFirefliesConfigured()) return;
+  const t = await getTranscript(transcriptId);
+  if (!t) return;
+  const summary =
+    (t.summary?.overview || t.summary?.short_summary || "").trim() ||
+    "Compte-rendu importé depuis Fireflies (résumé non disponible).";
+  await getDb().insert(sessionNote).values({
+    clientId,
+    sessionDate: t.date ? new Date(t.date) : new Date(),
+    kind: "rdv",
+    title: t.title || "Compte-rendu Fireflies",
+    summary,
+    nextSteps: null,
+  });
+  revalidatePath(`/clients/${clientId}`);
 }

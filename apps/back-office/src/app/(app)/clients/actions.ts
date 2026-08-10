@@ -121,6 +121,26 @@ export async function deleteClient(formData: FormData) {
   redirect("/clients");
 }
 
+/** Changement d'étape rapide depuis la liste (le type est déduit). */
+export async function setClientStatus(formData: FormData) {
+  const id = s(formData, "id");
+  const status = s(formData, "status");
+  if (!id || !status) return;
+  await getDb()
+    .update(client)
+    .set({ status, type: typeForStatus(status), updatedAt: new Date() })
+    .where(eq(client.id, id));
+  revalidatePath("/clients");
+}
+
+/** Suppression directe depuis la liste (reste sur la liste). */
+export async function deleteClientFromList(formData: FormData) {
+  const id = s(formData, "id");
+  if (!id) return;
+  await getDb().delete(client).where(eq(client.id, id));
+  revalidatePath("/clients");
+}
+
 /** Téféry répond à un client → message archivé + notification email au client. */
 export async function replyToClient(formData: FormData) {
   const clientId = s(formData, "clientId");

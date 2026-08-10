@@ -1,6 +1,6 @@
 import { desc, getDb, isDbConfigured, client } from "@duleme/database";
 import { createClient } from "./actions";
-import { CLIENT_STAGES, resolveStage } from "./stages";
+import { CLIENT_STAGES } from "./stages";
 import { ClientRow } from "./ClientRow";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,6 @@ const labelCls =
 const saveBtn =
   "rounded-md bg-bord px-4 py-2 text-[13px] font-semibold text-paper transition-colors hover:bg-bord-deep";
 
-const TYPE_LABEL: Record<string, string> = {
-  prospect: "Prospect",
-  client: "Client",
-};
 
 export default async function ClientsPage() {
   const rows = isDbConfigured()
@@ -108,7 +104,7 @@ export default async function ClientsPage() {
       ) : (
         <div className="mt-8 overflow-hidden rounded-lg border border-line bg-card shadow-card">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left">
+            <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-line text-[11px] uppercase tracking-wide text-mut">
                   <th className="px-4 py-3 font-semibold">Nom</th>
@@ -116,24 +112,20 @@ export default async function ClientsPage() {
                   <th className="px-4 py-3 font-semibold">Type</th>
                   <th className="px-4 py-3 font-semibold">Statut</th>
                   <th className="px-4 py-3 font-semibold">Email</th>
+                  <th className="px-4 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((c) => {
-                  const stage = resolveStage(c.status);
-                  return (
-                    <ClientRow
-                      key={c.id}
-                      id={c.id}
-                      name={c.name}
-                      company={c.company || ""}
-                      typeLabel={TYPE_LABEL[stage.type] ?? stage.type}
-                      statusLabel={stage.label}
-                      statusBadge={stage.badge}
-                      email={c.email || ""}
-                    />
-                  );
-                })}
+                {rows.map((c) => (
+                  <ClientRow
+                    key={c.id}
+                    id={c.id}
+                    name={c.name}
+                    company={c.company || ""}
+                    email={c.email || ""}
+                    status={c.status}
+                  />
+                ))}
               </tbody>
             </table>
           </div>

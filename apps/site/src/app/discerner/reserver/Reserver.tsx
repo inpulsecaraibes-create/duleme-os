@@ -164,8 +164,8 @@ export function Reserver({
           {configured
             ? "Aucun créneau disponible pour l'instant. Écrivez-nous à "
             : "La réservation en ligne arrive très bientôt. En attendant, écrivez-nous à "}
-          <a href="mailto:dulemeandcie@hotmail.com" className="text-accent underline">
-            dulemeandcie@hotmail.com
+          <a href="mailto:contact@dulemeandcie.com" className="text-accent underline">
+            contact@dulemeandcie.com
           </a>
           .
         </p>

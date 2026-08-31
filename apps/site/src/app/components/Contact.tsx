@@ -120,7 +120,7 @@ const CATEGORIES: Category[] = [
   },
 ];
 
-const CONTACT_EMAIL = "dulemeandcie@hotmail.com";
+const CONTACT_EMAIL = "contact@dulemeandcie.com";
 
 function Reveal({ k, children }: { k: string; children: React.ReactNode }) {
   const [shown, setShown] = useState(false);

@@ -9,10 +9,10 @@ export default function Home() {
         Vous y accédez par le lien personnel que Téféry vous a transmis.
         Si vous ne le retrouvez pas, écrivez-nous à{" "}
         <a
-          href="mailto:dulemeandcie@hotmail.com"
+          href="mailto:contact@dulemeandcie.com"
           className="text-accent underline-offset-2 hover:underline"
         >
-          dulemeandcie@hotmail.com
+          contact@dulemeandcie.com
         </a>
         .
       </p>

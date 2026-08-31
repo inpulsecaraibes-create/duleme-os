@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FooterNewsletter } from "./FooterNewsletter";
 
-const CONTACT_EMAIL = "dulemeandcie@hotmail.com";
+const CONTACT_EMAIL = "contact@dulemeandcie.com";
 const ESPACE_URL =
   process.env.NEXT_PUBLIC_CLIENT_APP_URL || "https://duleme-client.vercel.app";
 

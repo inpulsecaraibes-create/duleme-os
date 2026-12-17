@@ -285,16 +285,18 @@ export default function FormationPage() {
                 </a>
               </div>
               <div className="rounded-lg border border-line bg-card p-6">
-                <h3 className="font-serif text-lg font-semibold text-ink">Les ateliers</h3>
+                <h3 className="font-serif text-lg font-semibold text-ink">
+                  Les ateliers de l'entre-deux-fêtes
+                </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-mut">
-                  Des formats courts pour avancer sur un sujet précis (prise de
-                  parole, outils, IA…).
+                  Neuf ateliers de 4 heures, du 22 au 30 décembre 2026 à Palmiste
+                  (Le Lamentin) — 250 € l'atelier, 450 € le pass 2.
                 </p>
                 <Link
-                  href="/formation/atelier"
+                  href="/formation/ateliers"
                   className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
                 >
-                  Voir et s'inscrire →
+                  Voir les ateliers et s'inscrire →
                 </Link>
               </div>
             </div>

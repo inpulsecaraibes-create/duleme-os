@@ -30,5 +30,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/formation`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/formation/ateliers`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
   ];
 }

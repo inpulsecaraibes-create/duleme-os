@@ -3,6 +3,7 @@ import { Container, Eyebrow, Heading } from "@duleme/ui";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { QuestionnaireForm, type FieldDef } from "@/components/QuestionnaireForm";
+import { ATELIERS_OPTIONS } from "@/content/ateliers";
 
 export const metadata: Metadata = {
   title: "S'inscrire à un atelier",
@@ -23,13 +24,9 @@ const FIELDS: FieldDef[] = [
     type: "select",
     required: true,
     options: [
-      "Parler en public",
-      "Tableau de bord & IA",
-      "Instagram & IA",
-      "YouTube & clients",
-      "Lancer une activité complémentaire",
-      "L'IA dans mon entreprise",
-      "Plusieurs — prévenez-moi des dates",
+      ...ATELIERS_OPTIONS,
+      "Le pass 2 ateliers",
+      "Plusieurs — prévenez-moi",
     ],
   },
   {
@@ -55,9 +52,15 @@ export default function AtelierPage() {
             <Eyebrow>Ateliers</Eyebrow>
             <Heading className="mt-3">S'inscrire à un atelier</Heading>
             <p className="mt-4 text-[16px] leading-relaxed text-mut">
-              Des formats courts pour avancer sur un sujet précis. Dites-nous ce
-              qui vous intéresse : nous revenons vers vous avec les prochaines
-              dates et les modalités.
+              Des formats courts pour avancer sur un sujet précis. Choisissez
+              votre atelier ci-dessous : nous vous rappelons pour confirmer votre
+              place.{" "}
+              <a
+                href="/formation/ateliers"
+                className="underline hover:text-accent"
+              >
+                Voir le détail des ateliers →
+              </a>
             </p>
             <div className="mt-10">
               <QuestionnaireForm

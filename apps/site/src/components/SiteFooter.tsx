@@ -108,6 +108,9 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-paper/10 pt-6 font-sans text-[11.5px]">
           <span>© {year} DULEME AND CIE — Tous droits réservés.</span>
           <span className="flex flex-wrap gap-4">
+            <Link href="/formation" className="transition-colors hover:text-paper">
+              Formation
+            </Link>
             <Link href="/le-faux-dilemme" className="transition-colors hover:text-paper">
               Le Faux Dilemme
             </Link>
@@ -120,7 +123,15 @@ export function SiteFooter() {
             >
               Espace client
             </a>
-            <span>Mentions légales · Confidentialité</span>
+            <Link href="/legal/mentions-legales" className="transition-colors hover:text-paper">
+              Mentions légales
+            </Link>
+            <Link href="/legal/cgv" className="transition-colors hover:text-paper">
+              CGV
+            </Link>
+            <Link href="/legal/confidentialite" className="transition-colors hover:text-paper">
+              Confidentialité
+            </Link>
           </span>
         </div>
       </div>

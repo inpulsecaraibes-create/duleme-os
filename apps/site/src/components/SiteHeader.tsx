@@ -20,7 +20,10 @@ export function SiteHeader() {
           <Link href="/discerner" className="hidden font-medium text-accent hover:text-bord sm:inline">
             DISCERNER
           </Link>
-          <Link href="/formation" className="hidden hover:text-accent sm:inline">
+          <Link
+            href="/formation"
+            className="font-medium text-accent hover:text-bord"
+          >
             Formation
           </Link>
           <Link href="/le-faux-dilemme" className="hidden hover:text-accent sm:inline">

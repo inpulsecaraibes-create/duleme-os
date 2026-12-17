@@ -70,6 +70,12 @@ export default function Home() {
               <span className="text-[13px] text-mut">
                 Votre bilan offert, sans engagement.
               </span>
+              <Link
+                href="/formation"
+                className="mt-1 text-[14px] font-medium text-accent underline underline-offset-2 hover:text-bord"
+              >
+                Découvrir nos formations certifiées Qualiopi →
+              </Link>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">

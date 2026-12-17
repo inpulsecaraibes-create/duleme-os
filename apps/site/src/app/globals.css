@@ -76,3 +76,28 @@
     transform: none;
   }
 }
+
+/* Impression : fond clair, logo clair, encre économisée.
+   À l'écran le site reste sur sa palette (bannière foncée) ; à l'impression
+   tout bascule sur fond blanc avec texte sombre. */
+@media print {
+  :root,
+  .dark {
+    --paper: 255 255 255;
+    --paper2: 255 255 255;
+    --card: 255 255 255;
+    --ink: 24 24 24;
+    --mut: 64 64 64;
+    --line: 210 210 210;
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  a {
+    text-decoration: none;
+  }
+}

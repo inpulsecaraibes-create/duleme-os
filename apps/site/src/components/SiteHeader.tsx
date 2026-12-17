@@ -12,13 +12,27 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="DULEME AND CIE — accueil"
-          className="flex items-baseline gap-2"
+          className="flex items-center gap-2.5"
         >
-          <span className="font-sans text-[20px] font-extrabold leading-none tracking-[0.14em] text-accent">
-            DULEME
-          </span>
-          <span className="hidden font-sans text-[11px] font-semibold leading-none tracking-[0.3em] text-brass sm:inline">
-            AND CIE
+          {/* Emblème (marque seule) — bascule clair/sombre, toujours visible */}
+          <img
+            src="/logo-duleme-mark.png"
+            alt=""
+            className="h-9 w-auto dark:hidden"
+          />
+          <img
+            src="/logo-duleme-mark-cream.png"
+            alt=""
+            className="hidden h-9 w-auto dark:block"
+          />
+          {/* Mot-symbole — masqué sur mobile quand il n'y a pas la place */}
+          <span className="hidden items-baseline gap-1.5 sm:flex">
+            <span className="font-sans text-[18px] font-extrabold leading-none tracking-[0.12em] text-accent">
+              DULEME
+            </span>
+            <span className="font-sans text-[11px] font-semibold leading-none tracking-[0.28em] text-brass">
+              AND CIE
+            </span>
           </span>
         </Link>
         <nav className="flex items-center gap-6 text-[13px] text-mut">

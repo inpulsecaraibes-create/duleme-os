@@ -1,7 +1,7 @@
 // Ateliers de l'entre-deux-fêtes — 22 au 30 décembre 2026, Palmiste (Le Lamentin).
 // Source : document fourni par Téféry DULEME (17/12/2026).
 // Règles : noms de famille en MAJUSCULES ; prix HT (TVA non applicable pour le
-// moment) ; "Essentio" abandonné → organisme voie B = "SAS DULEME AND CIE".
+// moment) ; organisme voie B = "SAS DULEME AND CIE - Essentio" (Essentio conservé).
 // Voie B = sous Qualiopi (actions de formation, DULEME AND CIE).
 // Voie A = hors Qualiopi (La belle vie by Fabienne REMIR).
 // IMPORTANT : le déroulé minuté (`deroule`) est RÉSERVÉ au back-office formateur,

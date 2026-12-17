@@ -213,7 +213,26 @@ export default function AtelierVentePage({
                 {a.partenaire && (
                   <div className="sm:col-span-2">
                     <dt className="text-[12px] font-semibold uppercase tracking-wide text-mut">En collaboration avec</dt>
-                    <dd className="mt-1 text-[15px] text-ink">{a.partenaire}</dd>
+                    <dd className="mt-1 flex items-center gap-3 text-[15px] text-ink">
+                      <span>{a.partenaire}</span>
+                      {a.partenaireLogo && (
+                        <span
+                          className={
+                            "inline-flex items-center rounded-md px-2.5 py-1.5 " +
+                            (a.partenaireLogoSombre
+                              ? "bg-bord"
+                              : "bg-paper2 border border-line")
+                          }
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={a.partenaireLogo}
+                            alt={a.partenaire}
+                            className="h-8 w-auto"
+                          />
+                        </span>
+                      )}
+                    </dd>
                   </div>
                 )}
                 {a.evaluation && (

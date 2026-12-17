@@ -38,7 +38,9 @@ export type Atelier = {
   pass: string;
   option?: string; // upsell éventuel (ex : application de suivi)
   disclaimer?: string; // mention de prudence (bien-être)
-  partenaire?: string; // co-animation / partenaire (ex : IRC, Thirdone)
+  partenaire?: string; // co-animation / partenaire (ex : IRC, Third One)
+  partenaireLogo?: string; // chemin du logo partenaire dans /public
+  partenaireLogoSombre?: boolean; // true si logo blanc (à poser sur fond foncé)
 };
 
 export const INFOS_COMMUNES = {
@@ -213,6 +215,8 @@ export const ATELIERS: Atelier[] = [
     lieu: INFOS_COMMUNES.lieu,
     intervenants: ["Fabienne REMIR", "Idriss DULEME, créateur de contenus"],
     partenaire: "IRC",
+    partenaireLogo: "/logo-irc.svg",
+    partenaireLogoSombre: true,
     publicVise:
       "Entrepreneures et créatrices qui manquent de temps pour publier régulièrement.",
     prerequis:
@@ -259,7 +263,8 @@ export const ATELIERS: Atelier[] = [
       "Fabienne REMIR, créatrice de la chaîne « La belle vie by Fabienne »",
       "Idriss DULEME",
     ],
-    partenaire: "Thirdone, agence de production audiovisuelle",
+    partenaire: "Third One, agence de production audiovisuelle",
+    partenaireLogo: "/logo-third-one.png",
     publicVise:
       "Entrepreneures et indépendantes qui veulent attirer des clients grâce à YouTube.",
     prerequis:
@@ -421,6 +426,8 @@ export const ATELIERS: Atelier[] = [
     lieu: INFOS_COMMUNES.lieu,
     intervenants: ["Idriss DULEME"],
     partenaire: "IRC",
+    partenaireLogo: "/logo-irc.svg",
+    partenaireLogoSombre: true,
     publicVise:
       "Entrepreneures et indépendantes qui veulent utiliser l'IA pour développer leur entreprise.",
     prerequis:

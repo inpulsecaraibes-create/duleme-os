@@ -29,6 +29,8 @@ export type AtelierPublic = {
   option?: string;
   disclaimer?: string;
   partenaire?: string;
+  partenaireLogo?: string;
+  partenaireLogoSombre?: boolean;
 };
 
 // Tarif « par 2 » : chaque paire = 450 €, chaque atelier seul restant = 250 €.
@@ -177,9 +179,24 @@ function Card({
             </p>
           )}
           {a.partenaire && (
-            <p className="text-[12px] text-mut">
-              En collaboration avec {a.partenaire}.
-            </p>
+            <div className="flex items-center gap-2 text-[12px] text-mut">
+              <span>En collaboration avec {a.partenaire}.</span>
+              {a.partenaireLogo && (
+                <span
+                  className={
+                    "inline-flex items-center rounded-md px-2 py-1 " +
+                    (a.partenaireLogoSombre ? "bg-bord" : "bg-paper2 border border-line")
+                  }
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={a.partenaireLogo}
+                    alt={a.partenaire}
+                    className="h-6 w-auto"
+                  />
+                </span>
+              )}
+            </div>
           )}
           {a.disclaimer && (
             <p className="text-[12px] italic text-mut">{a.disclaimer}</p>

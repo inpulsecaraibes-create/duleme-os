@@ -7,7 +7,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Newsletter } from "@/components/Newsletter";
 import { JsonLd } from "@/components/JsonLd";
 import { blogLd, faqLd } from "@/lib/structured-data";
-import { publishedArticles } from "@/content/faux-dilemme";
+import { getLiveArticles, getUpcomingArticles } from "@/content/faux-dilemme";
+
+// Régénération périodique : les articles programmés apparaissent tout seuls à
+// leur date de publication, sans intervention (30 min).
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "Le Faux Dilemme — Le média des décisions",
@@ -20,50 +24,6 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/le-faux-dilemme" },
 };
-
-const EDITIONS: {
-  cat: string;
-  title: string;
-  resume: string;
-  min: string;
-}[] = [
-  {
-    cat: "Gouvernance",
-    title: "Quand l'urgence remplace l'arbitrage",
-    resume: "Ce que révèle un comité qui décide vite, et mal.",
-    min: "6 min",
-  },
-  {
-    cat: "Croissance",
-    title: "Grossir ou tenir : le faux dilemme",
-    resume: "Le vrai problème est rarement celui que l'on pose.",
-    min: "7 min",
-  },
-  {
-    cat: "Décision",
-    title: "Ce que révèle une décision reportée",
-    resume: "Reporter est déjà une décision. Rarement la bonne.",
-    min: "5 min",
-  },
-  {
-    cat: "Organisation",
-    title: "Recruter, ou repenser l'organisation ?",
-    resume: "Ajouter des personnes à un système confus déplace la tension.",
-    min: "6 min",
-  },
-  {
-    cat: "Le dirigeant",
-    title: "Le jour où votre entreprise a cessé de vous servir",
-    resume: "Une entreprise est un moyen, jamais une finalité.",
-    min: "8 min",
-  },
-  {
-    cat: "Valeur",
-    title: "Baisser les prix, ou tenir sa valeur ?",
-    resume: "Ce que l'on fait payer n'est pas toujours ce que l'on croit.",
-    min: "6 min",
-  },
-];
 
 const FAQ = [
   {
@@ -85,6 +45,8 @@ const FAQ = [
 ];
 
 export default function FauxDilemmePage() {
+  const live = getLiveArticles();
+  const upcoming = getUpcomingArticles();
   return (
     <>
       <SiteHeader />
@@ -166,12 +128,12 @@ export default function FauxDilemmePage() {
         </section>
 
         {/* À LA UNE */}
-        {publishedArticles.length > 0 && (
+        {live.length > 0 && (
           <section className="border-t border-line py-16">
             <Container>
               <Eyebrow>À la une</Eyebrow>
               <div className="mt-8 flex flex-col gap-8">
-                {publishedArticles.map((a) => (
+                {live.map((a) => (
                   <Link
                     key={a.slug}
                     href={`/le-faux-dilemme/${a.slug}`}
@@ -213,38 +175,40 @@ export default function FauxDilemmePage() {
           </section>
         )}
 
-        {/* ÉDITIONS */}
-        <section id="sommaire" className="border-t border-line py-16">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <Eyebrow>Au sommaire</Eyebrow>
-                <Heading className="mt-3">Ce que le média explore.</Heading>
+        {/* ÉDITIONS À PARAÎTRE — calendrier réel 2027 */}
+        {upcoming.length > 0 && (
+          <section id="sommaire" className="border-t border-line py-16">
+            <Container>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <Eyebrow>Au sommaire</Eyebrow>
+                  <Heading className="mt-3">Les prochaines éditions.</Heading>
+                </div>
+                <span className="rounded-full border border-line px-3 py-1 font-sans text-[11px] uppercase tracking-wide text-mut">
+                  Un article chaque mois
+                </span>
               </div>
-              <span className="rounded-full border border-line px-3 py-1 font-sans text-[11px] uppercase tracking-wide text-mut">
-                Prochaines éditions
-              </span>
-            </div>
-            <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {EDITIONS.map((e) => (
-                <article key={e.title} className="border-t border-line pt-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">
-                    {e.cat}
-                  </div>
-                  <h3 className="mt-2.5 font-serif text-[19px] font-semibold leading-snug">
-                    {e.title}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-mut">
-                    {e.resume}
-                  </p>
-                  <div className="mt-3 font-sans text-[11px] text-mut">
-                    {e.min} de lecture · à paraître
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
+              <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {upcoming.map((e) => (
+                  <article key={e.slug} className="border-t border-line pt-5">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass">
+                      {e.axe}
+                    </div>
+                    <h3 className="mt-2.5 font-serif text-[19px] font-semibold leading-snug">
+                      {e.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-mut">
+                      {e.excerpt}
+                    </p>
+                    <div className="mt-3 font-sans text-[11px] text-mut">
+                      {e.readingMinutes} min de lecture · à paraître — {e.publication}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Container>
+          </section>
+        )}
 
         {/* LA PENSÉE VIVANTE */}
         <section className="border-t border-line bg-paper2 py-16">

@@ -10,14 +10,18 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Newsletter } from "@/components/Newsletter";
 import { JsonLd } from "@/components/JsonLd";
 import { articleLd } from "@/lib/structured-data";
-import { getArticle, publishedArticles } from "@/content/faux-dilemme";
+import { getArticle, publishableArticles, isArticleLive } from "@/content/faux-dilemme";
 
-// Les articles sont connus au build (contenu en fichier TS) : route 100 % statique.
+// Les routes de tous les articles programmés sont pré-générées au build.
 // Un slug inconnu renvoie 404 plutôt que d'exiger une fonction serverless.
 export const dynamicParams = false;
 
+// Régénération périodique : un article programmé apparaît tout seul à sa date,
+// sans redéploiement ni tâche planifiée à surveiller (30 min).
+export const revalidate = 1800;
+
 export function generateStaticParams() {
-  return publishedArticles.map((a) => ({ slug: a.slug }));
+  return publishableArticles.map((a) => ({ slug: a.slug }));
 }
 
 export function generateMetadata({
@@ -26,7 +30,7 @@ export function generateMetadata({
   params: { slug: string };
 }): Metadata {
   const a = getArticle(params.slug);
-  if (!a) return {};
+  if (!a || !isArticleLive(a)) return {};
   return {
     title: a.title,
     description: a.metaDescription,
@@ -47,7 +51,7 @@ export default function ArticlePage({
   params: { slug: string };
 }) {
   const a = getArticle(params.slug);
-  if (!a || !a.published) notFound();
+  if (!a || !isArticleLive(a)) notFound();
 
   return (
     <>

@@ -36,6 +36,8 @@ export type Atelier = {
   deroule?: DerouleEtape[]; // BACK-OFFICE uniquement (voie B)
   tarif: string;
   pass: string;
+  option?: string; // upsell éventuel (ex : application de suivi)
+  disclaimer?: string; // mention de prudence (bien-être)
 };
 
 export const INFOS_COMMUNES = {
@@ -434,6 +436,50 @@ export const ATELIERS: Atelier[] = [
       { time: "16 h 00 – 17 h 30", label: "Mise en pratique sur ses propres besoins, accompagnée" },
       { time: "17 h 30 – 18 h 00", label: "Exercice final, questionnaire de satisfaction, émargement" },
     ],
+    tarif: INFOS_COMMUNES.tarif,
+    pass: INFOS_COMMUNES.pass,
+  },
+  {
+    numero: 10,
+    slug: "liberation-emotionnelle",
+    titre: "Libération émotionnelle",
+    voie: "A",
+    qualiopi: false,
+    organisme: ORG_A,
+    contactTel: INFOS_COMMUNES.telFabienne,
+    accroche: "Ne repars pas en 2027 avec le poids de 2026.",
+    description:
+      "Tu sors de 2026 fatiguée, peut-être blessée, le cœur chargé. Pendant quatre heures, en petit groupe et en confiance, on dépose le poids de l'année avec l'EFT, on referme en douceur les chapitres de 2026, et on pose trois intentions claires pour 2027. Tu repars plus légère, avec un rituel de quelques minutes à faire chaque jour.",
+    dateLabel: "samedi 26 décembre 2026",
+    horaire: "9 h – 13 h",
+    start: "2026-12-26T09:00",
+    inscriptionAvant: "25 décembre",
+    duree: "4 heures",
+    lieu: INFOS_COMMUNES.lieu,
+    intervenants: [
+      "Fabienne REMIR, thérapeute et coach depuis 30 ans, praticienne EFT et EMDR",
+    ],
+    publicVise:
+      "Les femmes qui sortent de 2026 fatiguées, blessées ou chargées d'émotions, et qui veulent entrer en 2027 plus légères et plus claires.",
+    prerequis:
+      "Aucun ; petit groupe, bienveillance et confidentialité ; apporter un carnet et un stylo.",
+    objectifs: [
+      "Faire le bilan émotionnel de son année sans se juger.",
+      "Libérer les émotions qui pèsent grâce à l'EFT.",
+      "Refermer en douceur les chapitres de 2026.",
+      "Poser 3 intentions claires pour 2027.",
+      "Pratiquer chaque jour un rituel de libération de quelques minutes.",
+    ],
+    methodes: "Apports, pratique EFT guidée, rituels, écriture.",
+    livrable: "Ses 3 intentions 2027, écrites et ancrées, et son rituel quotidien.",
+    contenu: [
+      "9 h – 11 h : déposer le poids de 2026 (bilan, libération des émotions avec l'EFT, rituel de pardon)",
+      "11 h – 13 h : poser ses intentions 2027 (3 intentions écrites et ancrées, rituel quotidien pour les 30 premiers jours)",
+    ],
+    option:
+      "Option « Ma libération 30 jours » (+70 €) : une application de suivi sur votre téléphone — tapotements guidés chaque jour, phrase de libération, note de légèreté de 1 à 10 et votre courbe semaine après semaine (320 € l'atelier avec l'option).",
+    disclaimer:
+      "Atelier de développement personnel : il ne remplace pas un suivi médical ou psychologique.",
     tarif: INFOS_COMMUNES.tarif,
     pass: INFOS_COMMUNES.pass,
   },

@@ -67,7 +67,7 @@ export default function FormationPage() {
                   className="mt-8 flex items-center justify-between gap-4 rounded-xl border border-bord/30 bg-card p-4 transition-colors hover:border-bord"
                 >
                   <span className="text-[14px] leading-snug text-ink">
-                    🎄 <strong>Les ateliers de l'entre-deux-fêtes</strong> — 9
+                    🎄 <strong>Les ateliers de l'entre-deux-fêtes</strong> — 10
                     ateliers de 4 h, du 22 au 30 décembre.
                   </span>
                   <span className="shrink-0 text-[13px] font-semibold text-accent">
@@ -301,8 +301,8 @@ export default function FormationPage() {
                   Les ateliers de l'entre-deux-fêtes
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-mut">
-                  Neuf ateliers de 4 heures, du 22 au 30 décembre 2026 à Palmiste
-                  (Le Lamentin) — 250 € l'atelier, 450 € le pass 2.
+                  Édition spéciale fin d'année : dix ateliers de 4 h, du 22 au 30
+                  décembre 2026 à Palmiste — 250 € l'atelier, 450 € le pass 2.
                 </p>
                 <Link
                   href="/formation/ateliers"

@@ -12,7 +12,7 @@ import { ATELIERS_TRIES, INFOS_COMMUNES } from "@/content/ateliers";
 export const metadata: Metadata = {
   title: "Les ateliers de l'entre-deux-fêtes — 22 au 30 décembre 2026",
   description:
-    "Neuf ateliers de 4 heures, du 22 au 30 décembre 2026 à Palmiste (Le Lamentin). Énergie, prise de parole, IA, Instagram, YouTube, activité complémentaire… 250 € l'atelier, 450 € le pass 2 ateliers.",
+    "Édition spéciale fin d'année : dix ateliers de 4 heures, du 22 au 30 décembre 2026 à Palmiste (Le Lamentin). Énergie, prise de parole, IA, Instagram, YouTube, activité complémentaire, libération émotionnelle… 250 € l'atelier, 450 € le pass 2 ateliers.",
   alternates: { canonical: "/formation/ateliers" },
   openGraph: {
     title: "Les ateliers de l'entre-deux-fêtes — DULEME AND CIE",
@@ -45,6 +45,8 @@ const ATELIERS_PUBLICS: AtelierPublic[] = ATELIERS_TRIES.map((a) => ({
   livrable: a.livrable,
   evaluation: a.evaluation,
   tarif: a.tarif,
+  option: a.option,
+  disclaimer: a.disclaimer,
 }));
 
 const ETAPES = [
@@ -88,14 +90,15 @@ export default function AteliersPage() {
           />
           <Container>
             <div className="max-w-[720px] py-16">
-              <Eyebrow>22 → 30 décembre 2026 · Palmiste, Le Lamentin</Eyebrow>
+              <Eyebrow>Édition spéciale fin d'année · 22 → 30 décembre · Palmiste</Eyebrow>
               <h1 className="mt-4 font-serif text-[34px] font-semibold leading-[1.08] sm:text-[46px]">
                 Les ateliers de l'entre-deux-fêtes
               </h1>
               <p className="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-mut">
-                Neuf ateliers de quatre heures pour profiter de la parenthèse et
-                attaquer 2027 à l'endroit. On fait, pour de vrai, en petit groupe —
-                et vous repartez avec un livrable.
+                Dix ateliers de quatre heures pour profiter de la parenthèse et
+                attaquer 2027 à l'endroit. On fait, pour de vrai, en petit groupe
+                (12 places) — et vous repartez avec un livrable. Les ateliers
+                bien-être sont en collaboration avec La belle vie by Fabienne REMIR.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href="#choisir">Choisir mes ateliers →</ButtonLink>
@@ -211,10 +214,10 @@ export default function AteliersPage() {
                   Qualiopi — positionnement, émargement, évaluation,{" "}
                   <strong className="text-ink">certificat de réalisation</strong>,
                   et financement possible dans certains cas (OPCO, FAF… selon votre
-                  statut). Trois ateliers (énergie, chansons, sommeil de l'enfant)
-                  relèvent du bien-être et de la création : ils sont portés par{" "}
-                  <strong className="text-ink">La belle vie by Fabienne REMIR</strong>,
-                  hors Qualiopi.
+                  statut). Quatre ateliers (énergie, chansons, sommeil de l'enfant,
+                  libération émotionnelle) relèvent du bien-être et de la création :
+                  ils sont proposés <strong className="text-ink">en collaboration
+                  avec La belle vie by Fabienne REMIR</strong>, hors Qualiopi.
                 </p>
               </div>
             </div>

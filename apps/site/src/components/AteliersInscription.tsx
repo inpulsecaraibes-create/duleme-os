@@ -26,6 +26,8 @@ export type AtelierPublic = {
   livrable: string;
   evaluation?: string;
   tarif: string;
+  option?: string;
+  disclaimer?: string;
 };
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -78,10 +80,11 @@ function Card({
             {a.qualiopi ? (
               <Chip>✓ Qualiopi</Chip>
             ) : (
-              <Chip>Bien-être</Chip>
+              <Chip>Bien-être · La belle vie</Chip>
             )}
             <Chip>{a.dateLabel.replace(" 2026", "")}</Chip>
             <Chip>{a.horaire}</Chip>
+            <Chip>12 places</Chip>
           </span>
           <span className="mt-2 block font-serif text-[18px] font-semibold leading-snug text-ink">
             {a.titre}
@@ -92,6 +95,9 @@ function Card({
           <span className="mt-2 block text-[13px] font-semibold text-accent">
             {a.tarif}
             <span className="font-normal text-mut"> · ou pass 2 ateliers 450 €</span>
+          </span>
+          <span className="mt-1 block text-[12px] text-mut">
+            Inscription jusqu'au {a.inscriptionAvant} · 12 places
           </span>
         </span>
       </button>
@@ -142,9 +148,23 @@ function Card({
               {a.evaluation} Certificat de réalisation remis à chaque participant.
             </p>
           )}
+          {a.option && (
+            <p className="rounded-lg border border-brass/40 bg-paper2 px-3 py-2 text-[13px] text-ink">
+              <span className="font-semibold text-accent">En option · </span>
+              {a.option}
+            </p>
+          )}
           <p className="text-[12.5px] text-mut">
             {a.intervenants.join(" · ")} — {a.duree} · {a.lieu}
           </p>
+          {!a.qualiopi && (
+            <p className="text-[12px] text-mut">
+              Atelier en collaboration avec La belle vie by Fabienne REMIR.
+            </p>
+          )}
+          {a.disclaimer && (
+            <p className="text-[12px] italic text-mut">{a.disclaimer}</p>
+          )}
         </div>
       </details>
     </div>
@@ -252,10 +272,23 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
           ))}
         </div>
 
-        <p className="mt-8 text-[12px] font-semibold uppercase tracking-wide text-accent">
-          Pour vous · bien-être &amp; création
-        </p>
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-paper2 px-4 py-3">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-accent">
+              Pour vous · bien-être &amp; création
+            </p>
+            <p className="mt-0.5 text-[13px] text-mut">
+              En collaboration avec La belle vie by Fabienne REMIR
+            </p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-la-belle-vie.png"
+            alt="La belle vie by Fabienne"
+            className="h-12 w-auto rounded-md"
+          />
+        </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
           {bien.map((a) => (
             <Card key={a.slug} a={a} selected={selected.has(a.slug)} onToggle={() => toggle(a.slug)} />
           ))}

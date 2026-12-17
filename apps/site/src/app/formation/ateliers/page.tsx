@@ -90,15 +90,17 @@ export default function AteliersPage() {
           />
           <Container>
             <div className="max-w-[720px] py-16">
-              <Eyebrow>Édition spéciale fin d'année · 22 → 30 décembre · Palmiste</Eyebrow>
-              <h1 className="mt-4 font-serif text-[34px] font-semibold leading-[1.08] sm:text-[46px]">
-                Les ateliers de l'entre-deux-fêtes
+              <Eyebrow>Les ateliers de l'entre-deux-fêtes · 22 → 30 décembre · Palmiste</Eyebrow>
+              <h1 className="mt-4 font-serif text-[32px] font-semibold leading-[1.08] sm:text-[44px]">
+                Un après-midi. Un atelier.<br />Un résultat que vous utilisez
+                dès lundi.
               </h1>
-              <p className="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-mut">
-                Dix ateliers de quatre heures pour profiter de la parenthèse et
-                attaquer 2027 à l'endroit. On fait, pour de vrai, en petit groupe
-                (12 places) — et vous repartez avec un livrable. Les ateliers
-                bien-être sont en collaboration avec La belle vie by Fabienne REMIR.
+              <p className="mt-6 max-w-[56ch] text-[17px] leading-relaxed text-mut">
+                Pas une formation de plus qui dort dans un tiroir. Pendant la
+                parenthèse de fin d'année, vous faites — pour de vrai, en tout
+                petit groupe (12 personnes) à Palmiste — et vous repartez avec le
+                livrable en main. Dix ateliers au choix. Les ateliers bien-être sont
+                en collaboration avec La belle vie by Fabienne REMIR.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href="#choisir">Choisir mes ateliers →</ButtonLink>
@@ -106,9 +108,10 @@ export default function AteliersPage() {
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-mut">
                 <span>
                   <strong className="text-ink">250 €</strong> l'atelier ·{" "}
-                  <strong className="text-ink">450 €</strong> le pass 2
+                  <strong className="text-ink">450 €</strong> le pass 2 ·{" "}
+                  <strong className="text-ink">+70 €</strong> le suivi appli
                 </span>
-                <span>✓ 4 h · présentiel · petit groupe (12 max)</span>
+                <span>✓ Débutant·e bienvenu·e — on fait avec vous</span>
                 <span>✓ 6 ateliers certifiés Qualiopi</span>
               </div>
             </div>

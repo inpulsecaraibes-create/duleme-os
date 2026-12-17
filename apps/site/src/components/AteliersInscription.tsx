@@ -30,6 +30,12 @@ export type AtelierPublic = {
   disclaimer?: string;
 };
 
+// Tarif « par 2 » : chaque paire = 450 €, chaque atelier seul restant = 250 €.
+// 1 → 250, 2 → 450, 3 → 700, 4 → 900, 5 → 1150…
+function prixAteliers(n: number): number {
+  return Math.floor(n / 2) * 450 + (n % 2) * 250;
+}
+
 function Chip({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center rounded-full border border-line bg-paper2 px-2.5 py-0.5 text-[11.5px] font-medium text-mut">
@@ -242,6 +248,13 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
             .join(" ; ") || "— (aucun atelier coché)",
       },
       {
+        question: "Total estimé",
+        answer:
+          selectedList.length > 0
+            ? `${prixAteliers(selectedList.length)} € pour ${selectedList.length} atelier(s)`
+            : "—",
+      },
+      {
         question: "Disponibilité",
         answer:
           dispo === "oui"
@@ -297,6 +310,10 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
         <p className="mt-1 text-[14px] text-mut">
           Cochez tous ceux qui vous intéressent — un, deux, ou plus.
         </p>
+        <p className="mt-2 text-[13px] text-mut">
+          <strong className="text-ink">Le tarif va par deux :</strong> 1 atelier
+          250 € · 2 ateliers 450 € · 3 → 700 € · 4 → 900 €…
+        </p>
 
         <p className="mt-6 text-[12px] font-semibold uppercase tracking-wide text-accent">
           Pour votre entreprise · certifiés Qualiopi
@@ -337,24 +354,34 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
         </h3>
 
         {selectedList.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {selectedList.map((a) => (
-              <span
-                key={a.slug}
-                className="inline-flex items-center gap-2 rounded-full bg-bord px-3 py-1 text-[12.5px] font-medium text-paper"
-              >
-                {a.titre}
-                <button
-                  type="button"
-                  onClick={() => toggle(a.slug)}
-                  aria-label={`Retirer ${a.titre}`}
-                  className="text-paper/80 hover:text-paper"
+          <>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {selectedList.map((a) => (
+                <span
+                  key={a.slug}
+                  className="inline-flex items-center gap-2 rounded-full bg-bord px-3 py-1 text-[12.5px] font-medium text-paper"
                 >
-                  ×
-                </button>
+                  {a.titre}
+                  <button
+                    type="button"
+                    onClick={() => toggle(a.slug)}
+                    aria-label={`Retirer ${a.titre}`}
+                    className="text-paper/80 hover:text-paper"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
+            <p className="mt-3 text-[15px] font-semibold text-accent">
+              Total : {prixAteliers(selectedList.length)} €
+              <span className="font-normal text-mut">
+                {" "}
+                pour {selectedList.length} atelier
+                {selectedList.length > 1 ? "s" : ""}
               </span>
-            ))}
-          </div>
+            </p>
+          </>
         ) : (
           <p className="mt-3 text-[13.5px] text-mut">
             Aucun atelier coché pour l'instant — cochez-en ci-dessus, ou dites-nous
@@ -495,8 +522,8 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
             href="#inscription"
             className="pointer-events-auto flex items-center gap-3 rounded-full bg-bord px-6 py-3 text-[14px] font-semibold text-paper shadow-lift"
           >
-            {selected.size} atelier{selected.size > 1 ? "s" : ""} sélectionné
-            {selected.size > 1 ? "s" : ""}
+            {selected.size} atelier{selected.size > 1 ? "s" : ""} ·{" "}
+            {prixAteliers(selected.size)} €
             <span className="rounded-full bg-paper/20 px-3 py-1">Finaliser →</span>
           </a>
         </div>

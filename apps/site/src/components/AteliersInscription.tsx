@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Field, Input, Textarea, Checkbox, Button } from "@duleme/ui";
 
 // Version PUBLIQUE d'un atelier (sans le déroulé minuté, réservé au back-office).
@@ -167,6 +167,14 @@ function Card({
           )}
         </div>
       </details>
+
+      <a
+        href={`/formation/ateliers/${a.slug}`}
+        className="flex items-center justify-between border-t border-line px-5 py-3 text-[13px] font-semibold text-accent hover:bg-paper2"
+      >
+        En savoir plus sur cet atelier
+        <span aria-hidden>→</span>
+      </a>
     </div>
   );
 }
@@ -178,10 +186,26 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
   const [nom, setNom] = useState("");
   const [email, setEmail] = useState("");
   const [telephone, setTelephone] = useState("");
+  const [rappelMoment, setRappelMoment] = useState("Peu importe");
+  const [rappelCanal, setRappelCanal] = useState("Appel");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+
+  // Pré-sélection depuis une page de vente : /formation/ateliers?atelier=slug
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pre = params.getAll("atelier");
+    if (pre.length) {
+      setSelected((prev) => {
+        const n = new Set(prev);
+        pre.forEach((s) => n.add(s));
+        return n;
+      });
+      setDispo("oui");
+    }
+  }, []);
 
   const pro = ateliers.filter((a) => a.qualiopi);
   const bien = ateliers.filter((a) => !a.qualiopi);
@@ -196,7 +220,7 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
     });
 
   const canSubmit =
-    Boolean(prenom && nom && email && consent && dispo) &&
+    Boolean(prenom && nom && email && telephone && consent && dispo) &&
     (dispo === "non" || selected.size > 0);
 
   async function onSubmit(e: React.FormEvent) {
@@ -221,6 +245,10 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
       { question: "Nom", answer: nom },
       { question: "E-mail", answer: email },
       { question: "Téléphone", answer: telephone },
+      {
+        question: "Préférence de rappel",
+        answer: `${rappelMoment} · par ${rappelCanal}`,
+      },
       { question: "Message", answer: message },
       { question: "Consentement", answer: consent ? "Oui" : "Non" },
     ];
@@ -364,10 +392,53 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
           <Field label="E-mail" htmlFor="a-email">
             <Input id="a-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </Field>
-          <Field label="Téléphone" htmlFor="a-tel">
-            <Input id="a-tel" type="tel" value={telephone} onChange={(e) => setTelephone(e.target.value)} />
+          <Field label="Téléphone (obligatoire)" htmlFor="a-tel">
+            <Input
+              id="a-tel"
+              type="tel"
+              value={telephone}
+              onChange={(e) => setTelephone(e.target.value)}
+              required
+              placeholder="0696…"
+            />
           </Field>
         </div>
+
+        <div className="mt-6 rounded-xl border border-line bg-paper2 p-5">
+          <p className="text-sm font-medium text-ink">Quand peut-on vous rappeler ?</p>
+          <p className="mt-0.5 text-[13px] text-mut">
+            On vous appelle sous 24 h pour confirmer votre place.
+          </p>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            <Field label="Moment préféré" htmlFor="a-moment">
+              <select
+                id="a-moment"
+                value={rappelMoment}
+                onChange={(e) => setRappelMoment(e.target.value)}
+                className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-[14px] text-ink focus:border-bord focus:outline-none"
+              >
+                <option>Peu importe</option>
+                <option>Matin (8 h – 12 h)</option>
+                <option>Midi (12 h – 14 h)</option>
+                <option>Après-midi (14 h – 18 h)</option>
+                <option>Soir (après 18 h)</option>
+              </select>
+            </Field>
+            <Field label="De préférence par" htmlFor="a-canal">
+              <select
+                id="a-canal"
+                value={rappelCanal}
+                onChange={(e) => setRappelCanal(e.target.value)}
+                className="w-full rounded-lg border border-line bg-paper px-3 py-2 text-[14px] text-ink focus:border-bord focus:outline-none"
+              >
+                <option>Appel</option>
+                <option>WhatsApp</option>
+                <option>SMS</option>
+              </select>
+            </Field>
+          </div>
+        </div>
+
         <div className="mt-6">
           <Field label="Un mot (facultatif)" htmlFor="a-msg">
             <Textarea id="a-msg" value={message} onChange={(e) => setMessage(e.target.value)} />
@@ -389,9 +460,15 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
                 ? "Me tenir informé·e →"
                 : "Finaliser mon inscription →"}
           </Button>
-          {!canSubmit && dispo === "oui" && selected.size === 0 && (
+          {!canSubmit && (
             <p className="mt-2 text-[12.5px] text-mut">
-              Cochez au moins un atelier pour vous inscrire.
+              {!dispo
+                ? "Indiquez votre disponibilité ci-dessus."
+                : dispo === "oui" && selected.size === 0
+                  ? "Cochez au moins un atelier pour vous inscrire."
+                  : !telephone
+                    ? "Le téléphone est obligatoire pour qu'on puisse vous rappeler."
+                    : "Renseignez prénom, nom, e-mail, téléphone et cochez l'accord."}
             </p>
           )}
         </div>

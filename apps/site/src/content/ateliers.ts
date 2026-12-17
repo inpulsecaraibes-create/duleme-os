@@ -48,7 +48,7 @@ export const INFOS_COMMUNES = {
   pass: "450 € (pass 2 ateliers)",
   tva: "TVA non applicable pour le moment",
   delaisAcces:
-    "Inscription avant le 21 décembre pour les ateliers des 22 et 23 ; avant le 27 décembre pour ceux des 28, 29 et 30.",
+    "Inscription avant le 21 décembre pour les ateliers des 22 et 23 ; avant le 25 pour celui du 26 ; avant le 27 pour ceux des 28, 29 et 30.",
   reclamations:
     "Par e-mail à contact@dulemeandcie.com — réponse sous 15 jours.",
   accessibilite:
@@ -484,6 +484,15 @@ export const ATELIERS: Atelier[] = [
     pass: INFOS_COMMUNES.pass,
   },
 ];
+
+// Option « suivi 30 jours » (+70 €) proposée sur CHAQUE atelier (sauf ceux qui
+// ont déjà une option spécifique, comme « Libération émotionnelle »).
+const OPTION_SUIVI_30J =
+  "Option « suivi 30 jours » (+70 €) : une application sur votre téléphone pour ancrer ce que vous avez appris — un petit rappel chaque jour, des mini-défis et votre progression semaine après semaine (320 € l'atelier avec l'option).";
+
+for (const a of ATELIERS) {
+  if (!a.option) a.option = OPTION_SUIVI_30J;
+}
 
 export const ATELIERS_TRIES = [...ATELIERS].sort((a, b) =>
   a.start < b.start ? -1 : a.start > b.start ? 1 : 0,

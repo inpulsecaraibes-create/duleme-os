@@ -64,6 +64,50 @@ export async function sendEmail(input: EmailInput): Promise<{ sent: boolean; mes
   return { sent: true, messageId: res.messageId };
 }
 
+/**
+ * Crée une campagne e-mail et l'envoie immédiatement à une liste Brevo.
+ * Sert à la newsletter automatique (un article = un envoi). No-op si Brevo
+ * n'est pas configuré ou si aucune liste n'est fournie : rien n'est envoyé.
+ */
+export async function sendCampaign(input: {
+  name: string;
+  subject: string;
+  htmlContent: string;
+  listId: number;
+  sender?: { name: string; email: string };
+}): Promise<{ sent: boolean; campaignId?: number }> {
+  if (!isBrevoConfigured()) {
+    console.warn("[brevo] non configuré — campagne ignorée:", input.subject);
+    return { sent: false };
+  }
+  if (!Number.isFinite(input.listId) || input.listId <= 0) {
+    console.warn("[brevo] aucune liste newsletter — campagne ignorée:", input.subject);
+    return { sent: false };
+  }
+  const created = await httpJson<{ id?: number }>("brevo", `${BASE}/emailCampaigns`, {
+    method: "POST",
+    headers: {
+      "api-key": key(),
+      "content-type": "application/json",
+      accept: "application/json",
+    },
+    body: JSON.stringify({
+      name: input.name,
+      subject: input.subject,
+      sender: input.sender ?? defaultSender(),
+      htmlContent: input.htmlContent,
+      recipients: { listIds: [input.listId] },
+    }),
+  });
+  const id = created.id;
+  if (!id) return { sent: false };
+  await httpJson("brevo", `${BASE}/emailCampaigns/${id}/sendNow`, {
+    method: "POST",
+    headers: { "api-key": key(), accept: "application/json" },
+  });
+  return { sent: true, campaignId: id };
+}
+
 /** Ajoute / met à jour un contact (newsletter). No-op si non configuré. */
 export async function upsertContact(input: {
   email: string;

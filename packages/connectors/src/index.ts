@@ -5,6 +5,7 @@ export * from "./registry";
 export {
   isBrevoConfigured,
   sendEmail,
+  sendCampaign,
   upsertContact,
   brevoHealthCheck,
   type EmailInput,

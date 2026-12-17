@@ -114,6 +114,13 @@ export default function AteliersPage() {
                 <span>✓ Débutant·e bienvenu·e — on fait avec vous</span>
                 <span>✓ 6 ateliers certifiés Qualiopi</span>
               </div>
+              <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-bord/30 bg-card px-4 py-2 text-[13px] text-ink">
+                <span className="font-bold text-accent" aria-hidden>✓</span>
+                <span>
+                  <strong>Garantie :</strong> si ça ne change rien pour vous, on
+                  vous rembourse en bon d'achat.
+                </span>
+              </p>
             </div>
           </Container>
         </section>

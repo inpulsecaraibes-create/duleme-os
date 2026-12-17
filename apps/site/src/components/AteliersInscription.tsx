@@ -99,6 +99,13 @@ function Card({
           <span className="mt-1 block text-[12px] text-mut">
             Inscription jusqu'au {a.inscriptionAvant} · 12 places
           </span>
+          <span className="mt-3 flex items-start gap-1.5 rounded-lg bg-paper2 px-2.5 py-2 text-[12.5px] leading-snug text-ink">
+            <span className="font-bold text-accent" aria-hidden>✓</span>
+            <span>
+              <span className="font-semibold">Vous repartez avec :</span>{" "}
+              {a.livrable}
+            </span>
+          </span>
         </span>
       </button>
 
@@ -274,7 +281,7 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
         <p className="mx-auto mt-3 max-w-[48ch] text-[15px] text-mut">
           {dispo === "non"
             ? "On garde votre intérêt précieusement et on vous prévient dès que de nouvelles dates sont fixées."
-            : "On vous rappelle très vite pour confirmer votre place et les modalités. À tout de suite."}
+            : "On vous rappelle sous 48 h pour confirmer votre place et les modalités. À très vite."}
         </p>
       </div>
     );
@@ -407,7 +414,7 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
         <div className="mt-6 rounded-xl border border-line bg-paper2 p-5">
           <p className="text-sm font-medium text-ink">Quand peut-on vous rappeler ?</p>
           <p className="mt-0.5 text-[13px] text-mut">
-            On vous appelle sous 24 h pour confirmer votre place.
+            On vous rappelle sous 48 h pour confirmer votre place.
           </p>
           <div className="mt-4 grid gap-6 sm:grid-cols-2">
             <Field label="Moment préféré" htmlFor="a-moment">

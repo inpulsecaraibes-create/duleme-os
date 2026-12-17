@@ -269,13 +269,37 @@ export default function AtelierVentePage({
           </Container>
         </section>
 
+        {/* GARANTIE */}
+        <section className="border-b border-line py-14">
+          <Container>
+            <div className="mx-auto max-w-[760px] rounded-2xl border border-bord/30 bg-card p-8 text-center">
+              <span
+                className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-bord text-paper"
+                aria-hidden
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6l7-3z" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <h2 className="mt-4 font-serif text-[22px] font-semibold text-ink">
+                Notre garantie
+              </h2>
+              <p className="mx-auto mt-3 max-w-[50ch] text-[15.5px] leading-relaxed text-ink">
+                Si l'atelier ne change rien pour vous, on vous rembourse —{" "}
+                <strong>en bon d'achat valable chez nous</strong>. Vous ne prenez
+                aucun risque à essayer.
+              </p>
+            </div>
+          </Container>
+        </section>
+
         {/* CTA FINAL */}
         <section className="py-16">
           <Container>
             <div className="mx-auto max-w-[760px] rounded-2xl border border-bord/30 bg-paper2 p-10 text-center">
               <Heading size="md">Vous venez ?</Heading>
               <p className="mx-auto mt-4 max-w-[48ch] text-[15px] leading-relaxed text-mut">
-                12 places seulement. On vous rappelle sous 24 h pour confirmer votre
+                12 places seulement. On vous rappelle sous 48 h pour confirmer votre
                 place et le règlement.
               </p>
               <div className="mt-7 flex flex-col items-center gap-3">
@@ -305,7 +329,7 @@ export default function AtelierVentePage({
                   <strong>cet enregistrement ne vaut pas agrément de l'État</strong>.{" "}
                 </>
               ) : (
-                <>Atelier bien-être porté par La belle vie by Fabienne REMIR (hors Qualiopi). </>
+                <>Atelier bien-être animé en collaboration avec La belle vie by Fabienne REMIR (hors Qualiopi). </>
               )}
               Prix HT, {INFOS_COMMUNES.tva}.{" "}
               <Link href="/legal/cgv" className="underline hover:text-accent">

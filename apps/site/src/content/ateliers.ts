@@ -200,9 +200,10 @@ export const ATELIERS: Atelier[] = [
     qualiopi: true,
     organisme: ORG_B,
     contactTel: INFOS_COMMUNES.telDuleme,
-    accroche: "Tu sais qu'il faudrait publier, mais ton compte reste vide.",
+    accroche:
+      "Publier vous prend un temps fou pour pas grand-chose ? On inverse le rapport temps / résultat.",
     description:
-      "Tu sais qu'il faudrait publier, mais entre les clients et la maison, ton compte reste vide des semaines. Pendant quatre heures, on apprend à se servir de l'IA pour trouver les idées, écrire les textes et tout planifier. Tu repars avec 30 jours de publications prêtes, sans y passer tes soirées.",
+      "Vous y passez des heures et, au bout du compte, peu de résultats pour tout ce temps investi. Pendant quatre heures, on met l'IA au travail pour vous : trouver les idées, écrire les textes et tout planifier en une fois. Vous repartez avec 30 jours de publications prêtes — quelques minutes par semaine, au lieu de vos soirées.",
     dateLabel: "lundi 28 décembre 2026",
     horaire: "9 h – 13 h",
     start: "2026-12-28T09:00",
@@ -335,7 +336,7 @@ export const ATELIERS: Atelier[] = [
     organisme: ORG_A,
     contactTel: INFOS_COMMUNES.telFabienne,
     accroche:
-      "Des mots dans le cœur depuis longtemps — et de quoi en faire un contenu qui vit.",
+      "Transformez vos idées en chansons — un canal de communication qui tourne pour vous, et qui peut rapporter.",
     description:
       "Tu as des mots dans le cœur depuis longtemps, sans jamais savoir quoi en faire. Pendant quatre heures, on passe de l'idée au texte, on crée ta première chanson avec l'IA, et on lance ta chaîne YouTube. Au-delà du plaisir de créer, c'est aussi un vrai outil de communication et une source de revenus possible via la création de contenu. Tu repars avec ta chanson, prête à être partagée.",
     dateLabel: "mardi 29 décembre 2026",

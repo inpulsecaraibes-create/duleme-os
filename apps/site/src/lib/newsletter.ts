@@ -1,6 +1,8 @@
-// Contenu de l'e-mail newsletter envoyé automatiquement à chaque nouvel article.
-// HTML « email-safe » (styles inline, palette Pierre & Bordeaux).
+// Contenu + envoi de l'e-mail newsletter, déclenché automatiquement à chaque
+// nouvel article. HTML « email-safe » (styles inline, palette Pierre & Bordeaux).
+import { sendCampaign } from "@duleme/connectors";
 import type { Article } from "@/content/faux-dilemme";
+import { getLiveArticles } from "@/content/faux-dilemme";
 import { SITE_URL } from "@/lib/structured-data";
 
 const INK = "#2b2420";
@@ -43,4 +45,28 @@ export function newsletterEmail(a: Article): { subject: string; html: string } {
   </table>
 </body></html>`;
   return { subject, html };
+}
+
+/**
+ * Envoie la newsletter si un article est mis en ligne aujourd'hui (le 8).
+ * Appelé par le cron quotidien. Dégradable : sans liste Brevo, aucun envoi.
+ */
+export async function sendScheduledNewsletter(): Promise<{ sent: number; slug?: string }> {
+  const listId = Number(process.env.BREVO_NEWSLETTER_LIST_ID);
+  if (!Number.isFinite(listId) || listId <= 0) return { sent: 0 };
+
+  const today = new Date().toISOString().slice(0, 10);
+  const due = getLiveArticles().find(
+    (a) => a.publishAt && a.publishAt.slice(0, 10) === today,
+  );
+  if (!due) return { sent: 0 };
+
+  const { subject, html } = newsletterEmail(due);
+  const res = await sendCampaign({
+    name: `Newsletter — ${due.title} (${today})`,
+    subject,
+    htmlContent: html,
+    listId,
+  });
+  return { sent: res.sent ? 1 : 0, slug: due.slug };
 }

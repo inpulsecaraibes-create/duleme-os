@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { and, eq, getDb, gt, isDbConfigured, premierRegard } from "@duleme/database";
 import { sendEmail } from "@duleme/connectors";
 import { reminderContent, scheduleVeilleAnd1h } from "@/lib/reminders";
+import { sendScheduledNewsletter } from "@/lib/newsletter";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +17,16 @@ export async function GET(req: Request) {
   if (secret && req.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
-  if (!isDbConfigured()) return NextResponse.json({ ok: true, done: 0 });
+
+  // Newsletter automatique du média (indépendante de la base de données).
+  let newsletter = { sent: 0 } as { sent: number; slug?: string };
+  try {
+    newsletter = await sendScheduledNewsletter();
+  } catch (e) {
+    console.error("[cron/reminders] newsletter échouée", e);
+  }
+
+  if (!isDbConfigured()) return NextResponse.json({ ok: true, done: 0, newsletter });
 
   const now = Date.now();
   const rows = await getDb()
@@ -62,5 +72,5 @@ export async function GET(req: Request) {
       }
     }
   }
-  return NextResponse.json({ ok: true, done });
+  return NextResponse.json({ ok: true, done, newsletter });
 }

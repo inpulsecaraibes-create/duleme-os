@@ -62,6 +62,18 @@ export default function FormationPage() {
                   <span>✓ Présentiel · petits groupes</span>
                   <span>✓ Formations courtes &amp; concrètes</span>
                 </div>
+                <Link
+                  href="/formation/ateliers"
+                  className="mt-8 flex items-center justify-between gap-4 rounded-xl border border-bord/30 bg-card p-4 transition-colors hover:border-bord"
+                >
+                  <span className="text-[14px] leading-snug text-ink">
+                    🎄 <strong>Les ateliers de l'entre-deux-fêtes</strong> — 9
+                    ateliers de 4 h, du 22 au 30 décembre.
+                  </span>
+                  <span className="shrink-0 text-[13px] font-semibold text-accent">
+                    Voir →
+                  </span>
+                </Link>
               </div>
               <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
                 <img

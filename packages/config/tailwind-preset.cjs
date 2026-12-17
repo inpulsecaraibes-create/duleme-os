@@ -32,7 +32,18 @@ module.exports = {
         alert: c("--alert"),
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
+        // « serif » conservé comme nom de clé (titres) mais repose sur une
+        // police sans empattement (Space Grotesk) + repli sans-serif.
+        serif: [
+          "var(--font-serif)",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif",
+        ],
         sans: [
           "var(--font-sans)",
           "system-ui",

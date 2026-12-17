@@ -17,9 +17,7 @@ export function SiteFooter() {
               DULEME AND CIE
             </p>
             <p className="mt-2 max-w-[40ch] text-[13px] leading-relaxed">
-              Cabinet de la décision stratégique.
-              <br />
-              Bien diriger est l&apos;art de décider.
+              Le bonheur est un objectif stratégique.
             </p>
 
             <div className="mt-6 space-y-2 text-[13.5px]">

@@ -28,6 +28,7 @@ export type AtelierPublic = {
   tarif: string;
   option?: string;
   disclaimer?: string;
+  partenaire?: string;
 };
 
 // Tarif « par 2 » : chaque paire = 450 €, chaque atelier seul restant = 250 €.
@@ -173,6 +174,11 @@ function Card({
           {!a.qualiopi && (
             <p className="text-[12px] text-mut">
               Atelier en collaboration avec La belle vie by Fabienne REMIR.
+            </p>
+          )}
+          {a.partenaire && (
+            <p className="text-[12px] text-mut">
+              En collaboration avec {a.partenaire}.
             </p>
           )}
           {a.disclaimer && (

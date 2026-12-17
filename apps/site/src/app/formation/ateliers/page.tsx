@@ -47,6 +47,7 @@ const ATELIERS_PUBLICS: AtelierPublic[] = ATELIERS_TRIES.map((a) => ({
   tarif: a.tarif,
   option: a.option,
   disclaimer: a.disclaimer,
+  partenaire: a.partenaire,
 }));
 
 const ETAPES = [

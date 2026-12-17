@@ -210,6 +210,12 @@ export default function AtelierVentePage({
                   <dt className="text-[12px] font-semibold uppercase tracking-wide text-mut">Animé par</dt>
                   <dd className="mt-1 text-[15px] text-ink">{a.intervenants.join(" · ")}</dd>
                 </div>
+                {a.partenaire && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-[12px] font-semibold uppercase tracking-wide text-mut">En collaboration avec</dt>
+                    <dd className="mt-1 text-[15px] text-ink">{a.partenaire}</dd>
+                  </div>
+                )}
                 {a.evaluation && (
                   <div className="sm:col-span-2">
                     <dt className="text-[12px] font-semibold uppercase tracking-wide text-mut">Évaluation</dt>

@@ -38,6 +38,7 @@ export type Atelier = {
   pass: string;
   option?: string; // upsell éventuel (ex : application de suivi)
   disclaimer?: string; // mention de prudence (bien-être)
+  partenaire?: string; // co-animation / partenaire (ex : IRC, Thirdone)
 };
 
 export const INFOS_COMMUNES = {
@@ -211,6 +212,7 @@ export const ATELIERS: Atelier[] = [
     duree: "4 heures",
     lieu: INFOS_COMMUNES.lieu,
     intervenants: ["Fabienne REMIR", "Idriss DULEME, créateur de contenus"],
+    partenaire: "IRC",
     publicVise:
       "Entrepreneures et créatrices qui manquent de temps pour publier régulièrement.",
     prerequis:
@@ -257,6 +259,7 @@ export const ATELIERS: Atelier[] = [
       "Fabienne REMIR, créatrice de la chaîne « La belle vie by Fabienne »",
       "Idriss DULEME",
     ],
+    partenaire: "Thirdone, agence de production audiovisuelle",
     publicVise:
       "Entrepreneures et indépendantes qui veulent attirer des clients grâce à YouTube.",
     prerequis:
@@ -417,6 +420,7 @@ export const ATELIERS: Atelier[] = [
     duree: "4 heures",
     lieu: INFOS_COMMUNES.lieu,
     intervenants: ["Idriss DULEME"],
+    partenaire: "IRC",
     publicVise:
       "Entrepreneures et indépendantes qui veulent utiliser l'IA pour développer leur entreprise.",
     prerequis:

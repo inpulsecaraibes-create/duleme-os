@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Newsreader, Inter } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd, SITE_URL } from "@/lib/structured-data";
 
-const serif = Newsreader({
+// Titres : Space Grotesk (sans empattement). La variable garde le nom
+// `--font-serif` pour ne pas casser les classes `font-serif` existantes,
+// mais pointe désormais vers une police sans serif.
+const serif = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-serif",
   display: "swap",
-  adjustFontFallback: false,
 });
 
 const sans = Inter({

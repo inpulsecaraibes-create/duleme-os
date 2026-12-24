@@ -14,6 +14,7 @@ import { httpJson, NotConfiguredError } from "./http";
 
 const DRIVE = "https://www.googleapis.com/drive/v3";
 const CALENDAR = "https://www.googleapis.com/calendar/v3";
+const SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
 
 /** Sous-dossiers standard du dossier client (arborescence de la vision). */
 export const CLIENT_SUBFOLDERS = [
@@ -292,6 +293,34 @@ export async function listBusy(
     for (const b of res.calendars?.[id]?.busy ?? []) out.push(b);
   }
   return out;
+}
+
+/**
+ * Ajoute une ligne à la fin d'un onglet Google Sheets (values.append).
+ * Réutilise l'OAuth du cabinet. Le refresh token doit inclure le scope
+ * spreadsheets. Dégradable : sans config Google, renvoie false sans jeter.
+ * @param spreadsheetId  id du classeur (dans l'URL du Sheet)
+ * @param row            cellules de la ligne à ajouter
+ * @param sheetTab       nom de l'onglet (défaut "Feuille 1")
+ */
+export async function appendToSheet(
+  spreadsheetId: string,
+  row: (string | number)[],
+  sheetTab = "Feuille 1",
+): Promise<boolean> {
+  if (!isGoogleConfigured()) return false;
+  const token = await getAccessToken();
+  const range = encodeURIComponent(`${sheetTab}!A1`);
+  await httpJson(
+    "google",
+    `${SHEETS}/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+    {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ values: [row] }),
+    },
+  );
+  return true;
 }
 
 export async function googleHealthCheck(): Promise<{ ok: boolean; detail: string }> {

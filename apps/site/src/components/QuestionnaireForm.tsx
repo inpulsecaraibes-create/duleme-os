@@ -55,6 +55,7 @@ export function QuestionnaireForm({
   const [values, setValues] = useState<Values>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const set = (name: string, v: string | boolean) =>
     setValues((prev) => ({ ...prev, [name]: v }));
@@ -71,6 +72,7 @@ export function QuestionnaireForm({
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    setError(null);
     const answers = fields.map((f) => ({
       question: f.label,
       answer:
@@ -81,16 +83,22 @@ export function QuestionnaireForm({
           : String(values[f.name] ?? ""),
     }));
     try {
-      await fetch(endpoint, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ kind, answers }),
       });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (!res.ok || json.ok === false) throw new Error("not-recorded");
+      setDone(true);
     } catch {
-      /* dégradable : on remercie quand même */
+      // Jamais de faux « merci » : on prévient et on donne une porte de sortie.
+      setError(
+        "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement à contact@dulemeandcie.com.",
+      );
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
-    setDone(true);
   }
 
   if (done) {
@@ -228,6 +236,15 @@ export function QuestionnaireForm({
         }
         return null;
       })}
+
+      {error && (
+        <p
+          role="alert"
+          className="rounded-lg border border-bord/40 bg-bord/5 p-4 text-[14px] leading-relaxed text-bord"
+        >
+          {error}
+        </p>
+      )}
 
       <div>
         <Button type="submit" disabled={busy || missingRequired()}>

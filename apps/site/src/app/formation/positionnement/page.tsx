@@ -28,28 +28,49 @@ const FIELDS: FieldDef[] = [
     label: "Depuis combien de temps dirigez-vous cette entreprise ?",
     type: "text",
   },
+  // ── Auto-évaluation de départ, alignée sur les objectifs de « À l'endroit ».
+  //    Les mêmes items sont repris à la sortie pour mesurer la progression.
   {
-    name: "prix",
-    label: "Vos prix aujourd'hui : comment les avez-vous fixés ?",
-    type: "textarea",
-  },
-  {
-    name: "sansVous",
-    label: "Qu'est-ce qui s'arrête dans l'entreprise quand vous n'êtes pas là ?",
-    type: "textarea",
-  },
-  {
-    name: "attente",
-    label: "Qu'est-ce que vous voulez qui ait changé à la fin de la formation ?",
-    type: "textarea",
+    name: "eval_incoherences",
+    label:
+      "Aujourd'hui, à combien voyez-vous clairement les incohérences de votre entreprise (prix, offre, positionnement) ? (1 = pas du tout, 5 = très clairement)",
+    type: "rating",
     required: true,
   },
   {
-    name: "handicap",
+    name: "eval_sans_vous",
     label:
-      "Avez-vous besoin d'un aménagement particulier (situation de handicap) ?",
+      "Aujourd'hui, à combien votre entreprise tourne-t-elle sans vous ? (1 = tout repose sur moi, 5 = elle tourne sans moi)",
+    type: "rating",
+    required: true,
+  },
+  {
+    name: "eval_recul",
+    label:
+      "Aujourd'hui, à combien avez-vous un plan clair pour prendre du recul et vous retirer de l'opérationnel ? (1 = aucun plan, 5 = plan clair)",
+    type: "rating",
+    required: true,
+  },
+  {
+    name: "score_depart",
+    label: "Votre score de départ — « Ma boîte est à l'endroit à … % »",
     type: "text",
-    placeholder: "Si oui, précisez. Sinon, laissez vide.",
+    placeholder: "ex. 40 %",
+  },
+  {
+    name: "attente",
+    label: "L'objectif que vous vous fixez pour cette formation",
+    type: "textarea",
+    required: true,
+    placeholder: "Ce que vous voulez qui ait changé à la fin.",
+  },
+  {
+    name: "amenagement",
+    label:
+      "Souhaitez-vous que nous adaptions l'accueil, le rythme ou les supports pour que vous suiviez la formation dans les meilleures conditions ?",
+    type: "textarea",
+    placeholder:
+      "Dites-nous ce dont vous avez besoin, on en discute avec vous. Un formulaire d'analyse des besoins dédié peut vous être transmis.",
   },
 ];
 

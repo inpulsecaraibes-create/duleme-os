@@ -86,11 +86,6 @@ export default function AteliersPage() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-line bg-paper2">
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-[480px] w-[480px] rounded-full opacity-70"
-            style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-            aria-hidden
-          />
           <Container>
             <div className="max-w-[720px] py-16">
               <Eyebrow>Les ateliers de l'entre-deux-fêtes · 22 → 30 décembre · Palmiste</Eyebrow>

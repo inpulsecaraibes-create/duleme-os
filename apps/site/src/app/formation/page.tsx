@@ -4,6 +4,9 @@ import Link from "next/link";
 import { Container, Eyebrow, Heading, ButtonLink, Stat, Badge } from "@duleme/ui";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { QualiopiBadge } from "@/components/QualiopiBadge";
+
+const MAJ = "24 décembre 2026";
 
 export const metadata: Metadata = {
   title: "Formation des dirigeants — organisme certifié Qualiopi",
@@ -18,9 +21,9 @@ export const metadata: Metadata = {
 };
 
 const OBJECTIFS = [
-  "Voir noir sur blanc où votre entreprise se contredit — vos prix, votre produit, votre positionnement, la vie que vous voulez. Dès le premier jour, vous repartez avec la liste écrite de vos incohérences.",
-  "Savoir ce qui s'arrête dans votre entreprise quand vous n'êtes pas là, et par quoi commencer pour que cela change.",
-  "Repartir avec votre plan de retrait sur 90 jours, écrit et daté, pour une entreprise construite autour de vos ambitions — qui ne vous dévore plus.",
+  "Repérer par écrit les incohérences de votre entreprise — prix, offre, positionnement, vie visée — et les classer par ordre de priorité.",
+  "Déterminer ce qui s'arrête dans votre entreprise quand vous n'êtes pas là, et décider la première action concrète pour vous en dégager.",
+  "Construire votre plan de retrait sur 90 jours, écrit et daté, pour une entreprise qui tourne sans vous dévorer.",
 ];
 
 export default function FormationPage() {
@@ -30,11 +33,6 @@ export default function FormationPage() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden">
-          <div
-            className="pointer-events-none absolute -right-24 -top-28 h-[520px] w-[520px] rounded-full opacity-70"
-            style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-            aria-hidden
-          />
           <Container>
             <div className="grid grid-cols-1 items-center gap-11 py-16 md:grid-cols-[1.05fr_0.95fr]">
               <div>
@@ -62,18 +60,6 @@ export default function FormationPage() {
                   <span>✓ Présentiel · petits groupes</span>
                   <span>✓ Formations courtes &amp; concrètes</span>
                 </div>
-                <Link
-                  href="/formation/ateliers"
-                  className="mt-8 flex items-center justify-between gap-4 rounded-xl border border-bord/30 bg-card p-4 transition-colors hover:border-bord"
-                >
-                  <span className="text-[14px] leading-snug text-ink">
-                    🎄 <strong>Les ateliers de l'entre-deux-fêtes</strong> — 10
-                    ateliers de 4 h, du 22 au 30 décembre.
-                  </span>
-                  <span className="shrink-0 text-[13px] font-semibold text-accent">
-                    Voir →
-                  </span>
-                </Link>
               </div>
               <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
                 <img
@@ -123,7 +109,7 @@ export default function FormationPage() {
                     décision à appliquer.
                   </p>
                   <p>
-                    <strong className="text-ink">Les trois semaines suivantes</strong>{" "}
+                    <strong className="text-ink">Entre les deux jours</strong>{" "}
                     — vous appliquez votre décision dans votre entreprise.
                   </p>
                   <p>
@@ -168,7 +154,7 @@ export default function FormationPage() {
                 <dl className="mt-5 space-y-4 text-[14.5px]">
                   <div>
                     <dt className="text-mut">Durée</dt>
-                    <dd className="font-medium text-ink">2 jours espacés de 3 semaines</dd>
+                    <dd className="font-medium text-ink">2 jours</dd>
                   </div>
                   <div>
                     <dt className="text-mut">Tarif</dt>
@@ -179,8 +165,8 @@ export default function FormationPage() {
                     <dd className="font-medium text-ink">8 à 10 places</dd>
                   </div>
                   <div>
-                    <dt className="text-mut">Sessions</dt>
-                    <dd className="font-medium text-ink">22 février ou 26 avril 2027</dd>
+                    <dt className="text-mut">Prochaine session</dt>
+                    <dd className="font-medium text-ink">22 février – 5 mars 2027</dd>
                   </div>
                   <div>
                     <dt className="text-mut">Délai d'accès</dt>
@@ -203,6 +189,9 @@ export default function FormationPage() {
                   possible dans certains cas (selon votre statut et votre
                   organisme : OPCO, FAF…). Demandez-nous, on regarde ensemble.
                 </p>
+                <div className="mt-6">
+                  <QualiopiBadge className="w-full" />
+                </div>
               </aside>
             </div>
           </Container>
@@ -213,10 +202,15 @@ export default function FormationPage() {
           <Container>
             <Eyebrow>Résultats &amp; satisfaction</Eyebrow>
             <Heading size="md" className="mt-3">Nos premiers résultats</Heading>
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
-              <Stat value="4" label="participant·e·s · session 2025" />
-              <Stat value="2 / 2" label="des répondant·e·s satisfait·e·s" />
-              <Stat value="2 / 2" label="recommandent la formation" />
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <Stat
+                value="100%"
+                label="de satisfaction — 2 répondant·e·s sur 4 participant·e·s"
+              />
+              <Stat
+                value="100%"
+                label="recommandent la formation — 2 répondant·e·s sur 4 participant·e·s"
+              />
             </div>
             <p className="mt-6 max-w-[70ch] text-[13px] leading-relaxed text-mut">
               Formation « Neurosciences de la récupération », session 2025 ·
@@ -282,33 +276,36 @@ export default function FormationPage() {
             </p>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <div className="rounded-lg border border-line bg-card p-6">
-                <h3 className="font-serif text-lg font-semibold text-ink">
-                  Neurosciences de la récupération
-                </h3>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-serif text-lg font-semibold text-ink">
+                    Neurosciences de la récupération
+                  </h3>
+                  <Badge tone="accent">Qualiopi</Badge>
+                </div>
                 <p className="mt-2 text-[14px] leading-relaxed text-mut">
-                  Sortir du mode survie et tenir dans la durée. Programme détaillé
-                  sur demande.
+                  Sortir du mode survie et maîtriser son leadership. Une journée
+                  animée par la Dr Méyi DULEME, docteure en neurosciences.
                 </p>
-                <a
-                  href="mailto:contact@dulemeandcie.com?subject=Formation%20Neurosciences%20de%20la%20r%C3%A9cup%C3%A9ration"
+                <Link
+                  href="/formation/neurosciences"
                   className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
                 >
-                  Demander le programme →
-                </a>
+                  Voir la formation →
+                </Link>
               </div>
               <div className="rounded-lg border border-line bg-card p-6">
                 <h3 className="font-serif text-lg font-semibold text-ink">
-                  Les ateliers de l'entre-deux-fêtes
+                  Ateliers courts (4 h)
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-mut">
-                  Édition spéciale fin d'année : dix ateliers de 4 h, du 22 au 30
-                  décembre 2026 à Palmiste — 250 € l'atelier, 450 € le pass 2.
+                  Des ateliers courts et concrets de 4 h à Palmiste, pour avancer
+                  sur un sujet précis. Prochaines dates sur demande.
                 </p>
                 <Link
                   href="/formation/ateliers"
                   className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
                 >
-                  Voir les ateliers et s'inscrire →
+                  Voir les ateliers →
                 </Link>
               </div>
             </div>
@@ -348,6 +345,9 @@ export default function FormationPage() {
                 règlement intérieur
               </Link>
               .
+            </p>
+            <p className="mt-3 text-[12px] text-mut">
+              Dernière mise à jour du site&nbsp;: {MAJ}.
             </p>
           </Container>
         </section>

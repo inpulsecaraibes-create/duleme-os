@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { sendEmail } from "@duleme/connectors";
+import { sendEmail, appendToSheet } from "@duleme/connectors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,7 +9,9 @@ export const dynamic = "force-dynamic";
 const KINDS: Record<string, string> = {
   candidature: "Candidature — formation « À l'endroit »",
   positionnement: "Questionnaire de positionnement (entrée)",
-  satisfaction: "Questionnaire de satisfaction (sortie)",
+  positionnement_sortie: "Questionnaire de positionnement (sortie)",
+  satisfaction: "Questionnaire de satisfaction (à chaud)",
+  satisfaction_froid: "Questionnaire de satisfaction (à froid, quelques mois après)",
   atelier: "Inscription — atelier",
 };
 
@@ -44,19 +46,43 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Requête invalide." }, { status: 400 });
   }
 
+  const label = KINDS[data.kind];
+  const replyTo = findEmail(data.answers);
+  const horodatage = new Date().toLocaleString("fr-FR", {
+    timeZone: "America/Martinique",
+  });
+
+  // 1) PERSISTANCE DURABLE (priorité) — ajoute une ligne au Google Sheet.
+  //    La demande est conservée même si l'e-mail échoue. Dégradable :
+  //    si GOOGLE_SHEET_FORMATION_ID ou l'OAuth Google ne sont pas configurés,
+  //    on passe à la notification e-mail.
+  let persisted = false;
+  const sheetId = process.env.GOOGLE_SHEET_FORMATION_ID;
+  if (sheetId) {
+    try {
+      const row = [
+        horodatage,
+        label,
+        replyTo ?? "",
+        ...data.answers.map((a) => a.answer),
+      ];
+      persisted = await appendToSheet(
+        sheetId,
+        row,
+        process.env.GOOGLE_SHEET_FORMATION_TAB || "Demandes",
+      );
+    } catch (e) {
+      console.error("[formation] écriture Google Sheet échouée", e);
+    }
+  }
+
+  // 2) NOTIFICATION E-MAIL (en plus de la persistance).
   const recipients = (process.env.NOTIFY_EMAIL || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 
-  // Dégradable : sans destinataire configuré, on ne bloque pas le visiteur.
-  if (recipients.length === 0) {
-    console.warn("[formation] NOTIFY_EMAIL absent — réponse non notifiée.");
-    return NextResponse.json({ ok: true, notified: false });
-  }
-
-  const label = KINDS[data.kind];
-  const replyTo = findEmail(data.answers);
+  let notified = false;
   const rows = data.answers
     .map(
       (a) =>
@@ -68,21 +94,36 @@ export async function POST(req: Request) {
     )
     .join("");
 
-  try {
-    await sendEmail({
-      to: recipients.map((email) => ({ email, name: "DULEME AND CIE" })),
-      subject: `[Formation] ${label}`,
-      replyTo: replyTo ? { email: replyTo } : undefined,
-      htmlContent: `
-        <h2>${esc(label)}</h2>
-        <p>Nouvelle réponse reçue depuis le site.</p>
-        <table style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">${rows}</table>
-      `,
-    });
-    return NextResponse.json({ ok: true, notified: true });
-  } catch (e) {
-    console.error("[formation] notification Brevo échouée (ignorée)", e);
-    // On n'expose pas l'erreur au visiteur : l'expérience reste fluide.
-    return NextResponse.json({ ok: true, notified: false });
+  if (recipients.length > 0) {
+    try {
+      await sendEmail({
+        to: recipients.map((email) => ({ email, name: "DULEME AND CIE" })),
+        subject: `[Formation] ${label}`,
+        replyTo: replyTo ? { email: replyTo } : undefined,
+        htmlContent: `
+          <h2>${esc(label)}</h2>
+          <p>Nouvelle réponse reçue depuis le site (${esc(horodatage)}).</p>
+          <table style="border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px">${rows}</table>
+        `,
+      });
+      notified = true;
+    } catch (e) {
+      console.error("[formation] notification Brevo échouée", e);
+    }
+  } else {
+    console.warn("[formation] NOTIFY_EMAIL absent — pas de notification e-mail.");
   }
+
+  // La demande n'est validée que si elle a été RÉELLEMENT enregistrée
+  // quelque part (Sheet ou e-mail). Sinon, on le dit au visiteur : jamais
+  // de « merci » silencieux sur une candidature perdue.
+  if (!persisted && !notified) {
+    console.error("[formation] demande NON enregistrée (ni Sheet ni e-mail).");
+    return NextResponse.json(
+      { ok: false, error: "Envoi impossible pour le moment." },
+      { status: 502 },
+    );
+  }
+
+  return NextResponse.json({ ok: true, persisted, notified });
 }

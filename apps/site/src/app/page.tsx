@@ -37,11 +37,6 @@ export default function Home() {
 
       {/* 1 — HERO : L'ENJEU */}
       <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute -right-20 -top-28 h-[520px] w-[520px] rounded-full opacity-70"
-          style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-          aria-hidden
-        />
         <div className="relative mx-auto grid max-w-[1160px] grid-cols-1 items-center gap-11 px-7 py-16 md:grid-cols-[1.06fr_0.94fr]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
@@ -198,11 +193,6 @@ export default function Home() {
         id="contact"
         className="relative overflow-hidden border-t border-line py-16"
       >
-        <div
-          className="pointer-events-none absolute -bottom-36 -left-24 h-[480px] w-[480px] rounded-full opacity-60"
-          style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-          aria-hidden
-        />
         <div className="relative mx-auto max-w-[760px] px-7">
           <div className="mb-6 h-0.5 w-11 bg-brass" />
           <p className="text-xs font-light uppercase tracking-[0.22em] text-accent">

@@ -44,6 +44,7 @@ export {
   listBusy,
   uploadClientDocument,
   listClientDocuments,
+  appendToSheet,
   googleHealthCheck,
   CLIENT_SUBFOLDERS,
   type DriveFile,

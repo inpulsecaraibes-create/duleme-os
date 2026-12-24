@@ -27,6 +27,13 @@ const FIELDS: FieldDef[] = [
   { name: "date", label: "Date de la formation", type: "text", placeholder: "ex. février 2027" },
   { name: "nom", label: "Votre nom (facultatif)", type: "text" },
   {
+    name: "un_mot",
+    label: "La formation en un mot",
+    type: "text",
+    required: true,
+    placeholder: "Le mot qui vous vient.",
+  },
+  {
     name: "note_contenu",
     label: "Le contenu a répondu à mes attentes",
     type: "rating",

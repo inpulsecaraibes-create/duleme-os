@@ -55,11 +55,6 @@ export default function FauxDilemmePage() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden">
-          <div
-            className="pointer-events-none absolute -right-24 -top-28 h-[520px] w-[520px] rounded-full opacity-70"
-            style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-            aria-hidden
-          />
           <Container>
             <div className="grid grid-cols-1 items-center gap-11 py-16 md:grid-cols-[1.05fr_0.95fr]">
               <div>

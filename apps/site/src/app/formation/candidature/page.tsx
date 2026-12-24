@@ -19,13 +19,30 @@ const FIELDS: FieldDef[] = [
   { name: "email", label: "E-mail", type: "email", required: true, placeholder: "vous@entreprise.com" },
   { name: "telephone", label: "Téléphone", type: "tel", placeholder: "0696 00 00 00" },
   {
+    name: "statut",
+    label: "Vous êtes…",
+    type: "radio",
+    required: true,
+    options: [
+      "Chef·fe d'entreprise",
+      "Poste à responsabilité (manager, directeur·rice…)",
+      "Porteur·se de projet",
+      "Autre",
+    ],
+  },
+  {
+    name: "siren",
+    label: "Votre SIREN (si vous êtes chef·fe d'entreprise)",
+    type: "text",
+    placeholder: "123 456 789",
+  },
+  {
     name: "session",
     label: "Quelle session vous intéresse ?",
     type: "select",
     required: true,
     options: [
-      "22 février 2027",
-      "26 avril 2027",
+      "Session 22 février – 5 mars 2027",
       "Peu importe — prévenez-moi des prochaines dates",
       "La matinée « À l'endroit » (demi-journée)",
     ],
@@ -54,8 +71,8 @@ export default function CandidaturePage() {
             <Eyebrow>Formation « À l'endroit »</Eyebrow>
             <Heading className="mt-3">Déposer ma candidature</Heading>
             <p className="mt-4 text-[16px] leading-relaxed text-mut">
-              Deux jours, espacés de trois semaines, pour remettre votre
-              entreprise au service de votre vie. Laissez-nous vos coordonnées :
+              Deux jours pour remettre votre entreprise au service de votre vie.
+              Laissez-nous vos coordonnées :
               Téféry DULEME revient vers vous pour valider votre participation et
               vous envoyer les informations pratiques.
             </p>

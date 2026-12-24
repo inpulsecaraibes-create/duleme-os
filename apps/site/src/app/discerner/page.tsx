@@ -73,11 +73,6 @@ export default function DiscernerPage() {
 
       {/* HERO — LE RISQUE */}
       <section className="relative overflow-hidden border-b border-line">
-        <div
-          className="pointer-events-none absolute -right-24 -top-28 h-[520px] w-[520px] rounded-full opacity-70"
-          style={{ background: "radial-gradient(circle, rgb(var(--glow)), transparent 68%)" }}
-          aria-hidden
-        />
         <div className="relative mx-auto max-w-[920px] px-7 py-20 text-center sm:py-24">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
             Cabinet de conseil stratégique · dirigeants de PME

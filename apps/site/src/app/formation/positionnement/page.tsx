@@ -4,6 +4,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { QuestionnaireForm, type FieldDef } from "@/components/QuestionnaireForm";
 
+const FORM_PSH =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeVE8aZxlXiGFhBmLOO2jWUDeJTLv5E-e-f0hZc69h44_cMUg/viewform";
+
 export const metadata: Metadata = {
   title: "Questionnaire de positionnement",
   description:
@@ -89,6 +92,21 @@ export default function PositionnementPage() {
               votre situation réelle — il n'y a pas de bonne ou de mauvaise
               réponse.
             </p>
+            <div className="mt-6 rounded-lg border border-line bg-paper2 p-4 text-[14px] leading-relaxed text-mut">
+              Situation de handicap ou besoin d&apos;aménagement particulier ?
+              Un{" "}
+              <a
+                href={FORM_PSH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-2 hover:text-bord"
+              >
+                formulaire d&apos;analyse des besoins dédié
+              </a>{" "}
+              vous permet de nous en dire plus, en toute confidentialité. Nous
+              vous recontactons ensuite pour adapter l&apos;accueil, le rythme et
+              les supports.
+            </div>
             <div className="mt-10">
               <QuestionnaireForm
                 endpoint="/api/formation/submit"

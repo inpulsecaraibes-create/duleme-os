@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { QualiopiBadge } from "@/components/QualiopiBadge";
 import { CASES } from "@/content/cases";
 import { Contact } from "./components/Contact";
 
@@ -95,6 +96,9 @@ export default function Home() {
                 <div className="mt-2 text-[12.5px] leading-snug text-mut">{s.l}</div>
               </div>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <QualiopiBadge className="max-w-[320px]" />
           </div>
         </div>
       </section>

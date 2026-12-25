@@ -31,9 +31,16 @@ export function QualiopiBadge({
         className={compact ? "h-12 w-auto" : "w-full max-w-[300px]"}
       />
       {!compact && (
-        <span className="text-[12.5px] font-medium text-accent">
-          Voir le certificat →
-        </span>
+        <>
+          <span className="max-w-[300px] text-center text-[11.5px] leading-snug text-mut">
+            La certification qualité a été délivrée au titre de la catégorie
+            d&apos;action&nbsp;: <span className="font-semibold text-ink">ACTIONS DE FORMATION</span>.
+            Délivrée par ICPF.
+          </span>
+          <span className="text-[12.5px] font-medium text-accent">
+            Voir le certificat →
+          </span>
+        </>
       )}
     </Link>
   );

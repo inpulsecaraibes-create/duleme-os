@@ -69,7 +69,7 @@ const ETAPES = [
     n: "3",
     titre: "Vous recevez tout",
     texte:
-      "Confirmation, lieu, horaires et, pour les ateliers Qualiopi, votre convocation et les documents.",
+      "Confirmation, lieu, horaires et, pour les actions de formation, votre convocation et les documents.",
   },
   {
     n: "4",
@@ -110,7 +110,7 @@ export default function AteliersPage() {
                   <strong className="text-ink">+70 €</strong> le suivi appli
                 </span>
                 <span>✓ Débutant·e bienvenu·e — on fait avec vous</span>
-                <span>✓ 6 ateliers certifiés Qualiopi</span>
+                <span>✓ 6 ateliers — organisme certifié Qualiopi (actions de formation)</span>
               </div>
               <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-bord/30 bg-card px-4 py-2 text-[13px] text-ink">
                 <span className="font-bold text-accent" aria-hidden>✓</span>
@@ -236,8 +236,8 @@ export default function AteliersPage() {
         <section className="border-t border-line py-10">
           <Container>
             <p className="max-w-[80ch] text-[12px] leading-relaxed text-mut">
-              Ateliers certifiés Qualiopi portés par SAS DULEME AND CIE - Essentio
-              — certification délivrée au titre de la catégorie{" "}
+              Ateliers portés par SAS DULEME AND CIE - Essentio, organisme
+              certifié Qualiopi — certification délivrée au titre de la catégorie{" "}
               <strong>ACTIONS DE FORMATION</strong> · certificat n° QUA008274
               (ICPF), valable du 04/03/2025 au 03/03/2028. Déclaration d'activité
               n° 02973615597 — <strong>cet enregistrement ne vaut pas agrément de

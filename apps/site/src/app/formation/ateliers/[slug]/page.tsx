@@ -38,7 +38,7 @@ export default function AtelierVentePage({
 
   const inscrire = `/formation/ateliers?atelier=${a.slug}#choisir`;
   const dateCourte = a.dateLabel.replace(" 2026", "");
-  const badge = a.qualiopi ? "Certifié Qualiopi" : "Bien-être · La belle vie";
+  const badge = a.qualiopi ? "Pour votre entreprise · action de formation" : "Bien-être · La belle vie";
 
   return (
     <>
@@ -256,7 +256,7 @@ export default function AtelierVentePage({
                   <p className="mt-3 text-[14.5px] leading-relaxed text-mut">
                     Cet atelier est porté par{" "}
                     <strong className="text-ink">SAS DULEME AND CIE - Essentio</strong>,
-                    organisme certifié Qualiopi : positionnement, émargement,
+                    organisme de formation déclaré : positionnement, émargement,
                     évaluation et{" "}
                     <strong className="text-ink">certificat de réalisation</strong>.
                     Un financement est possible dans certains cas (OPCO, FAF… selon
@@ -343,7 +343,7 @@ export default function AtelierVentePage({
             <p className="max-w-[80ch] text-[12px] leading-relaxed text-mut">
               {a.qualiopi ? (
                 <>
-                  Atelier certifié Qualiopi porté par SAS DULEME AND CIE - Essentio —
+                  Atelier porté par SAS DULEME AND CIE - Essentio, organisme de formation —
                   certificat n° QUA008274 (ICPF), valable du 04/03/2025 au
                   03/03/2028. Déclaration d'activité n° 02973615597 —{" "}
                   <strong>cet enregistrement ne vaut pas agrément de l'État</strong>.{" "}

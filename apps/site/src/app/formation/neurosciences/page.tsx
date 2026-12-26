@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Container, Eyebrow, Heading, ButtonLink, Badge } from "@duleme/ui";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { QualiopiBadge } from "@/components/QualiopiBadge";
 
 const MAJ = "24 décembre 2026";
 
@@ -12,9 +11,9 @@ const FORM_NEURO =
   "https://forms.cloud.microsoft/pages/responsepage.aspx?id=_4MxpoSr_EyMHQ42fLSMOOq1E86e_ORPhEt-73sfSjBUNkpLNVBXVkE0VUxKRk8wMTNFUzNOUk85OC4u&route=shorturl";
 
 export const metadata: Metadata = {
-  title: "Neurosciences de la récupération — formation certifiée Qualiopi",
+  title: "Neurosciences de la récupération — DULEME AND CIE",
   description:
-    "Formation dirigeants certifiée Qualiopi (DULEME AND CIE, Martinique). Une journée pour sortir du mode survie, réguler son stress et préserver son énergie, animée par la Dr Méyi DULEME, docteure en neurosciences.",
+    "Formation pour dirigeants par DULEME AND CIE (Martinique). Une journée pour sortir du mode survie, réguler son stress et préserver son énergie, animée par la Dr Méyi DULEME, docteure en neurosciences.",
   alternates: { canonical: "/formation/neurosciences" },
 };
 
@@ -33,7 +32,7 @@ export default function NeurosciencesPage() {
         <section className="relative overflow-hidden">
           <Container>
             <div className="max-w-[760px] py-16">
-              <Eyebrow>Formation certifiée Qualiopi · Martinique</Eyebrow>
+              <Eyebrow>Formation pour dirigeants · Martinique</Eyebrow>
               <h1 className="mt-4 font-serif text-[32px] font-semibold leading-[1.12] sm:text-[42px]">
                 Neurosciences de la récupération
               </h1>
@@ -169,9 +168,6 @@ export default function NeurosciencesPage() {
                   prise en charge CPF selon conditions ; facilités de paiement
                   possibles.
                 </p>
-                <div className="mt-6">
-                  <QualiopiBadge className="w-full" />
-                </div>
               </aside>
             </div>
           </Container>

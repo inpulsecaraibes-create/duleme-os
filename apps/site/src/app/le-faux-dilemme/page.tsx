@@ -78,7 +78,7 @@ export default function FauxDilemmePage() {
               </div>
               <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
                 <img
-                  src="/photos/tefery-media.webp"
+                  src="/photos/tefery-03.webp"
                   alt="Téféry, fondatrice de DULEME AND CIE"
                   className="aspect-[4/5] w-full object-cover"
                 />
@@ -223,13 +223,13 @@ export default function FauxDilemmePage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src="/photos/photo-2.webp"
-                  alt="Téféry en conférence, dans le public"
+                  src="/photos/tefery-event-podium.webp"
+                  alt="Téféry en conférence devant un public de dirigeants"
                   className="h-56 w-full rounded-lg border border-line object-cover"
                 />
                 <img
-                  src="/photos/photo-1.webp"
-                  alt="Téféry en échange avec deux dirigeantes"
+                  src="/photos/tefery-event-echange.webp"
+                  alt="Téféry en échange avec des dirigeantes lors d'un événement"
                   className="h-56 w-full rounded-lg border border-line object-cover"
                 />
               </div>
@@ -242,7 +242,7 @@ export default function FauxDilemmePage() {
           <Container>
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               <img
-                src="/photos/photo-4.webp"
+                src="/photos/tefery-event-sourire.webp"
                 alt="Téféry, fondatrice de DULEME AND CIE"
                 className="h-20 w-20 shrink-0 rounded-full border border-line object-cover"
               />

@@ -87,7 +87,7 @@ function Card({
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
             {a.qualiopi ? (
-              <Chip>✓ Qualiopi</Chip>
+              <Chip>Pour votre entreprise</Chip>
             ) : (
               <Chip>Bien-être · La belle vie</Chip>
             )}
@@ -339,7 +339,7 @@ export function AteliersInscription({ ateliers }: { ateliers: AtelierPublic[] })
         </p>
 
         <p className="mt-6 text-[12px] font-semibold uppercase tracking-wide text-accent">
-          Pour votre entreprise · certifiés Qualiopi
+          Pour votre entreprise · organisme de formation certifié
         </p>
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           {pro.map((a) => (

@@ -54,7 +54,7 @@ export default function AProposPage() {
               </div>
               <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
                 <img
-                  src="/photos/tefery-warm.webp"
+                  src="/photos/tefery-01.webp"
                   alt="Téféry, fondatrice de DULEME AND CIE"
                   className="aspect-[4/5] w-full object-cover"
                 />
@@ -121,7 +121,7 @@ export default function AProposPage() {
               </div>
               <div className="overflow-hidden rounded-lg border border-line shadow-card">
                 <img
-                  src="/photos/tefery-reflexion.webp"
+                  src="/photos/tefery-06.webp"
                   alt="Téféry en pleine réflexion"
                   className="aspect-[4/5] w-full object-cover"
                 />
@@ -161,7 +161,7 @@ export default function AProposPage() {
             <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr]">
               <div className="overflow-hidden rounded-lg border border-line shadow-lift">
                 <img
-                  src="/photos/tefery-bordeaux.webp"
+                  src="/photos/tefery-10.webp"
                   alt="Téféry, fondatrice de DULEME AND CIE"
                   className="aspect-[4/5] w-full object-cover"
                 />

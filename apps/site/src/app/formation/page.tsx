@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Container, Eyebrow, Heading, ButtonLink, Stat, Badge } from "@duleme/ui";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { QualiopiBadge } from "@/components/QualiopiBadge";
 
 const MAJ = "24 décembre 2026";
 
@@ -36,7 +35,7 @@ export default function FormationPage() {
           <Container>
             <div className="grid grid-cols-1 items-center gap-11 py-16 md:grid-cols-[1.05fr_0.95fr]">
               <div>
-                <Eyebrow>Organisme de formation certifié Qualiopi · Martinique</Eyebrow>
+                <Eyebrow>Organisme certifié Qualiopi au titre des actions de formation · Martinique</Eyebrow>
                 <h1 className="mt-4 font-serif text-[34px] font-semibold leading-[1.1] sm:text-[44px] md:text-[50px]">
                   Vous avez créé votre entreprise pour avoir une vie. Pas pour
                   qu'elle vous la prenne.
@@ -56,14 +55,14 @@ export default function FormationPage() {
                   </ButtonLink>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-mut">
-                  <span>✓ Certifié <strong className="text-ink">Qualiopi</strong></span>
+                  <span>✓ <strong className="text-ink">Attestation de réalisation</strong> remise</span>
                   <span>✓ Présentiel · petits groupes</span>
                   <span>✓ Formations courtes &amp; concrètes</span>
                 </div>
               </div>
               <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
                 <img
-                  src="/photos/tefery-bordeaux.webp"
+                  src="/photos/tefery-04.webp"
                   alt="Téféry DULEME, fondatrice et formatrice de DULEME AND CIE"
                   className="aspect-[4/5] w-full object-cover"
                 />
@@ -189,9 +188,6 @@ export default function FormationPage() {
                   possible dans certains cas (selon votre statut et votre
                   organisme : OPCO, FAF…). Demandez-nous, on regarde ensemble.
                 </p>
-                <div className="mt-6">
-                  <QualiopiBadge className="w-full" />
-                </div>
               </aside>
             </div>
           </Container>
@@ -280,7 +276,7 @@ export default function FormationPage() {
                   <h3 className="font-serif text-lg font-semibold text-ink">
                     Neurosciences de la récupération
                   </h3>
-                  <Badge tone="accent">Qualiopi</Badge>
+                  <Badge tone="accent">1 journée</Badge>
                 </div>
                 <p className="mt-2 text-[14px] leading-relaxed text-mut">
                   Sortir du mode survie et maîtriser son leadership. Une journée

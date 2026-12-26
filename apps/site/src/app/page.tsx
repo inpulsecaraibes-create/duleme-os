@@ -54,7 +54,7 @@ export default function Home() {
             </h1>
             <p className="mt-11 max-w-[54ch] text-[15px] leading-relaxed text-mut sm:text-[17px]">
               Il est grand temps de passer d&apos;une posture de fondateur — seul et sous
-              pression — à une posture de dirigeant. L&apos;esclavage, c&apos;est fini.
+              pression — à une posture de dirigeant.
             </p>
             <div className="mt-8 flex flex-col items-start gap-2.5">
               <Link
@@ -70,13 +70,13 @@ export default function Home() {
                 href="/formation"
                 className="mt-1 text-[14px] font-medium text-accent underline underline-offset-2 hover:text-bord"
               >
-                Découvrir nos formations certifiées Qualiopi →
+                Découvrir nos formations — organisme certifié Qualiopi →
               </Link>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-lg border border-line shadow-lift">
             <img
-              src="/photos/tefery-noir.webp"
+              src="/photos/tefery-02.webp"
               alt="Téféry, fondatrice de DULEME AND CIE"
               className="aspect-[5/6] w-full object-cover object-top"
             />

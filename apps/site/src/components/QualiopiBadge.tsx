@@ -2,9 +2,17 @@
 import Link from "next/link";
 
 /**
- * Logo Qualiopi (seul, sans ICPF) cliquable → ouvre le certificat (PDF servi
- * depuis /public). À placer UNIQUEMENT sur les formations réellement certifiées
- * (DULEME AND CIE, certificat QUA008274), jamais sur les ateliers bien-être.
+ * Bandeau Qualiopi OFFICIEL (version du kit, non modifiée) : logo + Marianne +
+ * mention de la catégorie « ACTIONS DE FORMATION » + « Délivrée par ICPF ».
+ * Cliquable → ouvre le certificat (PDF servi depuis /public).
+ *
+ * La certification porte sur l'organisme DULEME AND CIE au titre des actions de
+ * formation (certificat QUA008274), PAS sur une formation ou un atelier en
+ * particulier. Charte d'usage Qualiopi (mars 2023) : la marque est interdite
+ * « dans une publicité pour une action de formation en particulier » et « sur
+ * tout support dédié uniquement à une action de formation ». À placer donc
+ * uniquement là où DULEME AND CIE se présente comme organisme (accueil, à
+ * propos) ; jamais dans l'encadré d'une formation ou d'un atelier précis.
  */
 export function QualiopiBadge({
   className = "",
@@ -26,21 +34,14 @@ export function QualiopiBadge({
       }
     >
       <img
-        src="/qualiopi-logo.jpg"
-        alt="Certification Qualiopi — Actions de formation"
-        className={compact ? "h-12 w-auto" : "w-full max-w-[300px]"}
+        src="/qualiopi-actions-de-formation.jpg"
+        alt="Certification Qualiopi — catégorie Actions de formation, délivrée par ICPF"
+        className={compact ? "h-12 w-auto" : "w-full"}
       />
       {!compact && (
-        <>
-          <span className="max-w-[300px] text-center text-[11.5px] leading-snug text-mut">
-            La certification qualité a été délivrée au titre de la catégorie
-            d&apos;action&nbsp;: <span className="font-semibold text-ink">ACTIONS DE FORMATION</span>.
-            Délivrée par ICPF.
-          </span>
-          <span className="text-[12.5px] font-medium text-accent">
-            Voir le certificat →
-          </span>
-        </>
+        <span className="text-[12.5px] font-medium text-accent">
+          Voir le certificat →
+        </span>
       )}
     </Link>
   );

@@ -5,7 +5,7 @@ import { Container, Eyebrow, Heading, ButtonLink, Stat, Badge } from "@duleme/ui
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-const MAJ = "24 décembre 2026";
+const MAJ = "26 décembre 2026";
 
 export const metadata: Metadata = {
   title: "Formation des dirigeants — organisme certifié Qualiopi",
@@ -165,7 +165,7 @@ export default function FormationPage() {
                   </div>
                   <div>
                     <dt className="text-mut">Prochaine session</dt>
-                    <dd className="font-medium text-ink">22 février – 5 mars 2027</dd>
+                    <dd className="font-medium text-ink">22 février et 15 mars 2027</dd>
                   </div>
                   <div>
                     <dt className="text-mut">Délai d'accès</dt>
@@ -214,6 +214,51 @@ export default function FormationPage() {
               déclaratifs, assumés sur un petit effectif. Nous publierons des
               indicateurs consolidés à mesure des sessions.
             </p>
+
+            {/* Masterclass « Fixer ses prix » — résultats de la session 2024 (déclaratifs, non nominatifs). */}
+            <div className="mt-12 border-t border-line pt-10">
+              <h3 className="font-serif text-xl font-semibold text-ink">
+                Masterclass « Fixer ses prix » — session du 29 novembre 2024,
+                Martinique
+              </h3>
+              <div className="mt-5 overflow-hidden rounded-lg border border-line">
+                <table className="w-full text-[14px]">
+                  <tbody className="divide-y divide-line">
+                    {(
+                      [
+                        ["Participants", "5"],
+                        ["Taux de réponse au questionnaire de fin", "100 % (5 sur 5)"],
+                        ["Recommanderaient la formation", "100 % (5 sur 5, « Oui, absolument »)"],
+                        ["Contenu jugé « très utile »", "100 % (5 sur 5)"],
+                        ["Aidés à mieux comprendre leurs prix", "100 % (5 sur 5, « Oui, totalement »)"],
+                        ["Plus à l’aise pour annoncer leurs prix", "3 « très à l’aise », 2 « un peu plus à l’aise »"],
+                        [
+                          "Atteinte des objectifs (auto-évaluation)",
+                          "4 participants sur 5 déclarent comprendre parfaitement comment fixer un prix juste ; 4 sur 5 savent calculer leurs coûts et leur marge sans difficulté, le 5e avec un peu d’aide. Avant la formation, 3 sur 5 ne connaissaient aucune technique de fixation des prix.",
+                        ],
+                        ["Taux de satisfaction global", "[Taux de satisfaction global : x %, si vous retenez la grille d’évaluation sur 4]"],
+                        ["Taux de réclamation", "[0 %]"],
+                      ] as [string, string][]
+                    ).map(([k, v]) => (
+                      <tr key={k} className="align-top">
+                        <th
+                          scope="row"
+                          className="w-[40%] bg-paper2 px-4 py-3 text-left font-medium text-ink"
+                        >
+                          {k}
+                        </th>
+                        <td className="px-4 py-3 text-mut">{v}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 max-w-[75ch] text-[13px] leading-relaxed text-mut">
+                Résultats déclaratifs issus des questionnaires de positionnement
+                (début et fin) et du questionnaire de fin de formation remplis par
+                les participants. Petit effectif&nbsp;: 5 participants.
+              </p>
+            </div>
           </Container>
         </section>
 
@@ -274,6 +319,25 @@ export default function FormationPage() {
               <div className="rounded-lg border border-line bg-card p-6">
                 <div className="flex items-center gap-2">
                   <h3 className="font-serif text-lg font-semibold text-ink">
+                    L’année du bon pied
+                  </h3>
+                  <Badge tone="accent">Tarif de lancement</Badge>
+                </div>
+                <p className="mt-2 text-[14px] leading-relaxed text-mut">
+                  Une matinée pour faire le point sur ta boîte, choisir tes
+                  priorités de l’année et repartir avec un plan écrit. RDV
+                  individuel d’1h30 inclus.
+                </p>
+                <Link
+                  href="/formation/annee-du-bon-pied"
+                  className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
+                >
+                  Voir la formation →
+                </Link>
+              </div>
+              <div className="rounded-lg border border-line bg-card p-6">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-serif text-lg font-semibold text-ink">
                     Neurosciences de la récupération
                   </h3>
                   <Badge tone="accent">1 journée</Badge>
@@ -302,6 +366,25 @@ export default function FormationPage() {
                   className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
                 >
                   Voir les ateliers →
+                </Link>
+              </div>
+              <div className="rounded-lg border border-line bg-card p-6">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-serif text-lg font-semibold text-ink">
+                    Masterclass : Fixer ses prix
+                  </h3>
+                  <Badge tone="neutral">Non certifiante</Badge>
+                </div>
+                <p className="mt-2 text-[14px] leading-relaxed text-mut">
+                  Une masterclass courte (2 h 30) pour définir des prix justes,
+                  comprendre leur impact sur vos revenus et les annoncer avec
+                  assurance.
+                </p>
+                <Link
+                  href="/formation/masterclass-fixer-ses-prix"
+                  className="mt-4 inline-block border-b border-brass pb-0.5 text-[13px] font-medium text-ink hover:text-accent"
+                >
+                  Voir la formation →
                 </Link>
               </div>
             </div>

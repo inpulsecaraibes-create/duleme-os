@@ -42,7 +42,7 @@ const FIELDS: FieldDef[] = [
     type: "select",
     required: true,
     options: [
-      "Session 22 février – 5 mars 2027",
+      "Session 22 février et 15 mars 2027",
       "Peu importe — prévenez-moi des prochaines dates",
       "La matinée « À l'endroit » (demi-journée)",
     ],
